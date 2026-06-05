@@ -1,0 +1,9 @@
+name = "filmloft-metadata-proxy"
+main = "worker.js"
+compatibility_date = "2026-06-04"
+workers_dev = true
+preview_urls = false
+
+[vars]
+ALLOWED_ORIGIN = "*"
+BANGUMI_USER_AGENT = "FilmLoft/0.1 metadata proxy"

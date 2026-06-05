@@ -1,0 +1,5716 @@
+﻿:root {
+  --cinema-font: "SST", "SST Pro", "Inter", "Geist", "Noto Sans SC", "Microsoft YaHei UI", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --bg: #040810;
+  --panel: rgba(10, 16, 28, 0.72);
+  --panel-strong: rgba(14, 20, 34, 0.9);
+  --line: rgba(255, 255, 255, 0.11);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --text: rgba(255, 255, 255, 0.93);
+  --muted: rgba(255, 255, 255, 0.62);
+  --soft: rgba(255, 255, 255, 0.08);
+  --accent: #e9f4ff;
+  --accent-dark: #07111f;
+  --blue: #66b8ff;
+  --teal: #7fe7d2;
+  --danger: #ff7b7b;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; margin: 0; }
+body {
+  min-width: 320px;
+  color: var(--text);
+  background: radial-gradient(circle at 70% 20%, rgba(54, 116, 160, 0.24), transparent 34%), linear-gradient(135deg, #050914 0%, #0b111e 48%, #03060c 100%);
+  font-family: var(--cinema-font);
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: geometricPrecision;
+  overflow-x: hidden;
+}
+
+#root:empty {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: linear-gradient(135deg, #050914 0%, #07111f 54%, #03060c 100%);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(151, 198, 238, 0.36) rgba(5, 12, 24, 0.18);
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(5, 12, 24, 0.18);
+}
+
+*::-webkit-scrollbar-thumb {
+  min-height: 44px;
+  border: 2px solid rgba(5, 12, 24, 0.32);
+  border-radius: 999px;
+  background: rgba(151, 198, 238, 0.34);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(177, 218, 255, 0.52);
+}
+
+button, input, select, textarea { font: inherit; letter-spacing: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.48; }
+
+.appShell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.appShell.launch-normal,
+.appShell.launch-first {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+body:has(.appShell.launch-normal),
+body:has(.appShell.launch-first) {
+  overflow: hidden;
+}
+
+.appShell.launch-normal .screenViewport,
+.appShell.launch-first .screenViewport,
+.appShell.launch-normal .appNav,
+.appShell.launch-first .appNav {
+  animation: launchShellSettle 1320ms cubic-bezier(0.16, 0.92, 0.2, 1) both;
+}
+
+.appShell.launch-first .screenViewport,
+.appShell.launch-first .appNav {
+  animation-duration: 1900ms;
+}
+
+.launchIntro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 62% 32%, rgba(116, 190, 255, 0.16), transparent 30%),
+    linear-gradient(135deg, #050914 0%, #07111f 54%, #03060c 100%);
+  pointer-events: none;
+  animation: launchIntroFade 2100ms cubic-bezier(0.2, 0.82, 0.22, 1) both;
+}
+
+.launchIntro-first {
+  animation-duration: 3600ms;
+  background:
+    radial-gradient(circle at 50% 43%, rgba(124, 194, 255, 0.2), transparent 22%),
+    radial-gradient(circle at 62% 32%, rgba(116, 190, 255, 0.16), transparent 30%),
+    linear-gradient(135deg, #050914 0%, #07111f 54%, #03060c 100%);
+}
+
+.launchIntroMark {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 18px;
+  animation: launchMarkIn 1900ms cubic-bezier(0.18, 0.86, 0.22, 1) both;
+}
+
+.launchIntro-first .launchIntroMark {
+  animation-duration: 3100ms;
+  animation-name: launchFirstMarkIn;
+  gap: 22px;
+}
+
+.launchIntroLogo {
+  width: 58px;
+  height: 58px;
+}
+
+.launchIntro-first .launchIntroLogo {
+  width: 72px;
+  height: 72px;
+}
+
+.launchIntroBrand {
+  display: grid;
+  gap: 2px;
+}
+
+.launchIntroBrand strong {
+  font-size: 1.65rem;
+  line-height: 1;
+  font-weight: 760;
+}
+
+.launchIntro-first .launchIntroBrand strong {
+  font-size: 2rem;
+}
+
+.launchIntroBrand span {
+  color: rgba(220, 238, 255, 0.74);
+  font-size: 0.88rem;
+  font-weight: 680;
+  letter-spacing: 0;
+}
+
+.launchIntro-first .launchIntroBrand span {
+  font-size: 1rem;
+}
+
+@keyframes launchShellSettle {
+  0% { opacity: 0; transform: translateY(12px) scale(0.994); filter: blur(10px); }
+  48% { opacity: 0.44; filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes launchMarkIn {
+  0% { opacity: 0; transform: translateY(14px) scale(0.98); filter: blur(8px); }
+  28% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  72% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  100% { opacity: 0.92; transform: translateY(-2px) scale(0.995); filter: blur(1px); }
+}
+
+@keyframes launchFirstMarkIn {
+  0% { opacity: 0.28; transform: translateY(8px) scale(0.97); filter: blur(6px); }
+  18% { opacity: 1; transform: translateY(0) scale(1.02); filter: blur(0); }
+  62% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  100% { opacity: 0.92; transform: translateY(-3px) scale(0.99); filter: blur(1px); }
+}
+
+@keyframes launchIntroFade {
+  0% { opacity: 1; }
+  64% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+.libraryBuildOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(1, 5, 12, 0.78);
+  backdrop-filter: blur(28px);
+}
+
+.libraryBuildDialog {
+  width: min(680px, calc(100vw - 56px));
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 8px;
+  background: rgba(8, 14, 24, 0.92);
+  box-shadow: 0 28px 90px rgba(0,0,0,0.5);
+}
+
+.libraryBuildHeader h2 {
+  margin: 8px 0 10px;
+  font-size: 1.55rem;
+  line-height: 1.18;
+}
+
+.libraryBuildHeader p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.libraryBuildProgress {
+  height: 10px;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+}
+
+.libraryBuildProgress span {
+  display: block;
+  height: 100%;
+  min-width: 8px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), var(--blue));
+  transition: width 180ms ease;
+}
+
+.libraryBuildStats,
+.libraryBuildActions,
+.libraryBuildMini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.transientNotice {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  z-index: 60;
+  max-width: min(520px, calc(100vw - 42px));
+  padding: 11px 16px;
+  border: 1px solid rgba(174, 221, 255, 0.22);
+  border-radius: 999px;
+  color: rgba(242, 248, 255, 0.94);
+  background: rgba(8, 18, 32, 0.86);
+  box-shadow: 0 18px 54px rgba(0, 7, 20, 0.34), inset 0 1px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px);
+  font-size: 0.88rem;
+  font-weight: 650;
+  transform: translateX(-50%);
+  animation: transientNoticeIn 180ms cubic-bezier(0.2, 0.82, 0.22, 1) both;
+  pointer-events: none;
+}
+
+@keyframes transientNoticeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.libraryBuildStats {
+  justify-content: space-between;
+  margin-top: 10px;
+  color: rgba(255,255,255,0.72);
+}
+
+.libraryBuildStepList {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.libraryBuildStep {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.055);
+  color: rgba(255,255,255,0.72);
+}
+
+.libraryBuildStep.is-running {
+  border-color: rgba(127,231,210,0.42);
+  color: var(--text);
+  background: rgba(127,231,210,0.08);
+}
+
+.libraryBuildStep.is-done {
+  color: rgba(255,255,255,0.82);
+}
+
+.libraryBuildStep.is-failed {
+  border-color: rgba(255,123,123,0.5);
+}
+
+.libraryBuildStepMark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.libraryBuildStep.is-running .libraryBuildStepMark {
+  color: #07111f;
+  background: var(--teal);
+}
+
+.libraryBuildStep.is-done .libraryBuildStepMark {
+  color: #07111f;
+  background: rgba(255,255,255,0.9);
+}
+
+.libraryBuildStep.is-failed .libraryBuildStepMark {
+  background: var(--danger);
+}
+
+.libraryBuildStep strong,
+.libraryBuildStep small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.libraryBuildStep strong {
+  font-size: 0.92rem;
+}
+
+.libraryBuildStep small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.libraryBuildStep em {
+  color: rgba(255,255,255,0.64);
+  font-size: 0.78rem;
+  font-style: normal;
+}
+
+.libraryBuildActions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.libraryBuildMini {
+  position: fixed;
+  top: 86px;
+  right: 26px;
+  z-index: 31;
+  width: min(360px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 8px;
+  background: rgba(8, 14, 24, 0.9);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.42);
+  backdrop-filter: blur(20px);
+}
+
+.libraryBuildMiniMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text);
+  background: rgba(255,255,255,0.08);
+}
+
+.libraryBuildMiniMain span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compactAction {
+  min-width: 52px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 0.78rem;
+}
+
+.ambientLayer {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+  filter: saturate(1.08);
+  transition: background-image 360ms ease, opacity 260ms ease;
+}
+.ambientLayer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(2, 6, 14, 0.94), rgba(2, 6, 14, 0.54) 44%, rgba(2, 6, 14, 0.24)), linear-gradient(0deg, rgba(2, 6, 14, 0.86), rgba(2, 6, 14, 0.08) 58%);
+}
+
+.appNav {
+  position: relative;
+  z-index: 8;
+  padding: 18px 48px 0;
+  pointer-events: none;
+}
+.topBar {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.topBar h1 { margin: 0; font-size: 1.2rem; line-height: 1; font-weight: 760; }
+.topBar p { margin: 7px 0 0; color: var(--muted); font-size: 0.82rem; }
+.topActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.psCommandBar {
+  width: min(100%, 860px);
+  margin: 0 auto;
+  padding: 6px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 999px;
+  background: rgba(4, 8, 16, 0.42);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.24);
+  pointer-events: auto;
+}
+.appMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 172px;
+  padding: 0 12px;
+  color: rgba(255,255,255,0.9);
+}
+.appLogo {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+.appLogoNav {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.34));
+}
+.appBrandLockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: 100%;
+  color: rgba(248, 252, 255, 0.96);
+}
+.appBrandTitle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  min-width: 0;
+  white-space: nowrap;
+  letter-spacing: 0;
+  text-shadow: 0 14px 34px rgba(0,0,0,0.42), 0 0 22px rgba(150,207,255,0.18);
+}
+.appBrandTitleCn {
+  font-family: "STXingkai", "FZYaoti", "华文行楷", "Microsoft YaHei", sans-serif;
+  font-size: 2.08rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.appBrandTitleEn {
+  font-family: "Cinzel", "Palatino Linotype", "Times New Roman", serif;
+  font-size: 1.34rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(218, 236, 255, 0.86);
+}
+.appMark span {
+  display: grid;
+  place-items: center;
+  min-width: 72px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 50%;
+  color: #07111f;
+  background: rgba(255,255,255,0.9);
+  font-size: 0.72rem;
+  font-weight: 820;
+  letter-spacing: 0;
+}
+.appMark strong { font-size: 0.94rem; font-weight: 720; }
+.psIconNav { flex: 1; justify-content: center; flex-wrap: nowrap; }
+.psNavIconButton,
+.navStatusMenu summary,
+.powerMenu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 11px;
+}
+.psNavIconButton svg,
+.navStatusMenu svg,
+.powerMenu svg,
+.subpageBackButton svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.psNavIconButton span,
+.navStatusMenu summary span {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 180ms ease, opacity 160ms ease;
+}
+.psNavIconButton:hover span,
+.psNavIconButton:focus-visible span,
+.psNavIconButton.isActive span,
+.navStatusMenu[open] summary span,
+.navStatusMenu summary:hover span,
+.navStatusMenu summary:focus-visible span {
+  max-width: 72px;
+  opacity: 1;
+}
+.psNavIconButton.navButton.isActive {
+  color: #fff;
+  border-color: rgba(255,255,255,0.32);
+  background: rgba(255,255,255,0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+}
+.navStatusMenu,
+.powerMenu {
+  position: relative;
+  flex: 0 0 auto;
+}
+.navStatusMenu summary,
+.powerMenu summary {
+  list-style: none;
+  min-height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: rgba(255,255,255,0.72);
+  background: rgba(255,255,255,0.055);
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.2,0.85,0.2,1), background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.navStatusMenu summary::-webkit-details-marker,
+.powerMenu summary::-webkit-details-marker { display: none; }
+.navStatusMenu summary:hover,
+.navStatusMenu summary:focus-visible,
+.navStatusMenu[open] summary,
+.powerMenu summary:hover,
+.powerMenu summary:focus-visible,
+.powerMenu[open] summary {
+  transform: translateY(-2px);
+  color: #fff;
+  border-color: var(--line-strong);
+  background: rgba(255,255,255,0.12);
+}
+.navStatusPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(320px, calc(100vw - 36px));
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  background: rgba(7, 12, 22, 0.92);
+  box-shadow: 0 20px 54px rgba(0,0,0,0.34);
+}
+.navStatusPanel strong { display: block; margin-bottom: 6px; }
+.navStatusPanel p { margin: 0; color: var(--muted); line-height: 1.45; white-space: normal; }
+.powerMenuPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: grid;
+  gap: 6px;
+  width: 180px;
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  background: rgba(7, 12, 22, 0.94);
+  box-shadow: 0 20px 54px rgba(0,0,0,0.34);
+}
+.powerMenuPanel button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 12px;
+  text-align: left;
+  color: rgba(255,255,255,0.82);
+  background: transparent;
+}
+.powerMenuPanel button:hover,
+.powerMenuPanel button:focus-visible {
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+}
+.navButton, .filterChip, .secondaryButton, .linkButton, .candidate {
+  min-height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: rgba(255,255,255,0.72);
+  background: rgba(255,255,255,0.055);
+  padding: 0 14px;
+  transition: transform 160ms cubic-bezier(0.2,0.85,0.2,1), background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.navButton:hover, .navButton:focus-visible, .filterChip:hover, .filterChip:focus-visible, .secondaryButton:hover, .secondaryButton:focus-visible, .linkButton:hover, .linkButton:focus-visible, .candidate:hover, .candidate:focus-visible {
+  transform: translateY(-2px);
+  color: #fff;
+  border-color: var(--line-strong);
+  background: rgba(255,255,255,0.12);
+}
+.navButton.isActive, .filterChip.isActive, .candidate.isFound {
+  color: var(--accent-dark);
+  border-color: rgba(255,255,255,0.76);
+  background: rgba(255,255,255,0.92);
+}
+.primaryButton {
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 22px;
+  color: var(--accent-dark);
+  background: rgba(255,255,255,0.92);
+  font-weight: 740;
+  box-shadow: 0 18px 42px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.48);
+  transition: transform 160ms cubic-bezier(0.2,0.85,0.2,1), filter 160ms ease, box-shadow 160ms ease;
+}
+.primaryButton:hover, .primaryButton:focus-visible { transform: translateY(-2px) scale(1.02); filter: brightness(1.04); }
+.linkButton { background: transparent; min-height: 30px; color: rgba(214,234,255,0.82); }
+.subpageBackButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  margin: 0 0 16px;
+  padding: 0 13px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 999px;
+  color: rgba(236,247,255,0.86);
+  background: rgba(255,255,255,0.075);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 12px 32px rgba(0,0,0,0.22);
+  transition: transform 160ms cubic-bezier(0.2,0.85,0.2,1), background 160ms ease, border-color 160ms ease;
+}
+.subpageBackButton.isIconOnly {
+  width: 38px;
+  justify-content: center;
+  padding: 0;
+}
+.subpageBackButton:hover,
+.subpageBackButton:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.13);
+}
+
+.statusLine { display: flex; flex-direction: column; gap: 3px; color: var(--muted); font-size: 0.78rem; }
+.statusLine span { color: rgba(255,255,255,0.78); font-weight: 680; }
+.statusLine p { margin: 0; max-width: 460px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mediaType { color: rgba(220,238,255,0.78); font-size: 0.78rem; font-weight: 680; text-transform: uppercase; }
+.emptyState { color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; padding: 18px; background: rgba(255,255,255,0.035); }
+.emptyState.compact { padding: 12px 14px; font-size: 0.86rem; }
+
+.onboarding { min-height: calc(100vh - 86px); display: grid; align-items: center; padding: 48px 76px 90px; }
+.onboardingCopy { max-width: 760px; }
+.appLogoOnboarding {
+  width: 124px;
+  height: 124px;
+  filter: drop-shadow(0 24px 48px rgba(0,0,0,0.42));
+}
+.onboardingBrand {
+  margin: 0 0 32px -10px;
+}
+.onboardingBrand .appBrandTitleCn {
+  font-size: 3.56rem;
+}
+.onboardingBrand .appBrandTitleEn {
+  font-size: 2.08rem;
+}
+.onboarding h2 { margin: 12px 0 16px; font-size: 4.2rem; line-height: 0.98; font-weight: 760; letter-spacing: 0; }
+.onboarding p { margin: 0; max-width: 680px; color: rgba(255,255,255,0.72); font-size: 1.03rem; line-height: 1.65; }
+.guideSteps { display: grid; gap: 10px; margin: 28px 0; color: rgba(255,255,255,0.74); }
+.guideSteps span { padding: 11px 14px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); }
+.heroActions, .panelActions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+.psHome { position: relative; display: grid; min-height: calc(100vh - 86px); }
+.psHome.psHomeV3.psHomeLean { grid-template-rows: minmax(0, 1fr) 156px 0; overflow: hidden; }
+.psHomeLean .psHomeCanvas {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 34px;
+  min-height: 0;
+  padding: 44px 76px 0;
+  max-width: none;
+  align-items: start;
+}
+.psHomeStageMinimal::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(1,7,19,0.92), rgba(1,7,19,0.42) 44%, rgba(1,7,19,0.18)); z-index: 0; }
+.psHomeStageMinimal > * { position: relative; z-index: 1; }
+.psTopTabs { display: flex; align-items: center; gap: 8px; width: min(100%, 760px); min-height: 42px; overflow: hidden; }
+.psHomeTab {
+  flex: 0 0 auto;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 999px;
+  padding: 0 16px;
+  color: rgba(255,255,255,0.72);
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  font-size: 0.9rem;
+  font-weight: 540;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 170ms cubic-bezier(0.2,0.8,0.2,1), background 170ms ease, color 170ms ease, border-color 170ms ease;
+}
+.psHomeTab span { min-width: 20px; height: 20px; border-radius: 999px; padding: 0 6px; display: inline-grid; place-items: center; font-size: 0.72rem; color: rgba(255,255,255,0.68); background: rgba(255,255,255,0.1); }
+.psHomeTab:hover, .psHomeTab:focus-visible { transform: translateY(-2px); color: #fff; border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); }
+.psHomeTab.isActive { color: #08111f; background: rgba(255,255,255,0.9); border-color: rgba(255,255,255,0.72); box-shadow: 0 14px 34px rgba(0,0,0,0.22); }
+.psHomeTab.isActive span { color: #08111f; background: rgba(4,12,26,0.1); }
+.psHomeLean .psHeroMeta { width: min(100%, 900px); max-width: 900px; align-self: center; margin-top: 18px; padding-bottom: 18px; }
+.appLogoHero {
+  width: 86px;
+  height: 86px;
+  margin: 0 0 18px -6px;
+  opacity: 0.92;
+  filter: drop-shadow(0 20px 44px rgba(0,0,0,0.42));
+}
+.psHeroBadges { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.psHeroBadges .mediaType, .psResumeBadge { display: inline-flex; align-items: center; min-height: 26px; border-radius: 999px; padding: 0 11px; border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.74); background: rgba(0,0,0,0.22); backdrop-filter: blur(16px); font-size: 0.78rem; font-weight: 580; }
+.psResumeBadge { color: #d9edff; border-color: rgba(139,207,255,0.25); background: rgba(22,97,153,0.22); }
+.psHomeLean .psHeroMeta h2 { max-width: 920px; margin: 0; color: rgba(255,255,255,0.96); font-size: 5.15rem; line-height: 0.94; font-weight: 760; text-shadow: 0 22px 54px rgba(0,0,0,0.46); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.psHomeRuntime {
+  width: min(760px, 100%);
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.94rem;
+  font-weight: 620;
+  text-align: right;
+  text-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+.psHomeLean .psHeroMeta p { max-width: 760px; min-height: 1.45em; max-height: 3.1em; margin: 18px 0 0; color: rgba(255,255,255,0.76); font-size: 1.06rem; line-height: 1.48; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.psHomeLean .psHomeActions { margin-top: 28px; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.psHomeLean .psPillButton { min-width: 176px; height: 48px; font-size: 1rem; }
+.psHomeLean .psHomePlayButton,
+.psHomeLean .psHomeDetailButton {
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.92);
+  background: rgba(255,255,255,0.105);
+  box-shadow: 0 18px 46px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+}
+.psHomeLean .psHomePlayButton {
+  color: #f8fbff;
+  border-color: rgba(139,207,255,0.38);
+  background: linear-gradient(180deg, rgba(123,186,255,0.34), rgba(55,105,176,0.24));
+  box-shadow: 0 18px 52px rgba(29,92,164,0.24), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.psHomeLean .psHomePlayButton:hover,
+.psHomeLean .psHomePlayButton:focus-visible,
+.psHomeLean .psHomeDetailButton:hover,
+.psHomeLean .psHomeDetailButton:focus-visible {
+  transform: translateY(-2px);
+  color: #fff;
+  border-color: rgba(255,255,255,0.34);
+  filter: none;
+  background: rgba(255,255,255,0.16);
+}
+.psHomeLean .psHomePlayButton:hover,
+.psHomeLean .psHomePlayButton:focus-visible {
+  background: linear-gradient(180deg, rgba(145,203,255,0.42), rgba(64,121,197,0.3));
+}
+.psHomeScanPill {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(139,207,255,0.24);
+  border-radius: 999px;
+  padding: 0 12px;
+  color: rgba(221,239,255,0.78);
+  background: rgba(26,86,143,0.2);
+  font-size: 0.78rem;
+  font-weight: 650;
+  backdrop-filter: blur(14px);
+}
+.psDockShell.psDockLean { position: relative; z-index: 4; height: 156px; min-height: 156px; max-height: 156px; margin: 0; padding: 0 0 18px 76px; border: 0; background: linear-gradient(180deg, rgba(1,6,14,0), rgba(1,6,14,0.52) 58%, rgba(1,6,14,0.76)); overflow: hidden; box-sizing: border-box; }
+.psRailTitle { width: min(100% - 76px, 1160px); height: 24px; margin: 0 0 6px; display: flex; align-items: center; justify-content: space-between; color: rgba(255,255,255,0.78); font-size: 0.76rem; }
+.psRailTitle span { font-weight: 650; }
+.psRailTitle strong { color: rgba(255,255,255,0.54); font-size: 0.72rem; font-weight: 540; }
+.psDockTrack { display: flex; gap: 12px; align-items: flex-start; height: 116px; max-height: 116px; padding: 12px 84px 18px 4px; scroll-padding-inline: 76px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; box-sizing: border-box; }
+.psDockTrack::-webkit-scrollbar { display: none; }
+.psCoverCard { border: 0; background: transparent; color: rgba(255,255,255,0.72); text-align: left; }
+.psDockTrack .psCoverCard { flex: 0 0 84px; width: 84px; min-width: 84px; max-width: 84px; height: 110px; min-height: 110px; padding: 0; border-radius: 13px; transform-origin: center top; transition: transform 180ms cubic-bezier(0.2,0.85,0.22,1), filter 180ms ease, opacity 180ms ease; }
+.psDockTrack .psCoverCard:hover, .psDockTrack .psCoverCard:focus-visible { transform: translateY(-5px) scale(1.075); filter: brightness(1.08); z-index: 2; }
+.psDockTrack .psCoverCard.isActive { transform: translateY(-12px) scale(1.17); z-index: 3; color: #fff; }
+.psDockTrack .psCoverArt { width: 84px; height: 84px; min-height: 84px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.07); background-size: cover; background-position: center; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(0,0,0,0.3); transition: border-color 180ms ease, box-shadow 180ms ease; }
+.psCoverArt svg, .posterArt svg, .managementPoster svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.8; color: rgba(255,255,255,0.72); }
+.psDockTrack .psCoverCard:hover .psCoverArt, .psDockTrack .psCoverCard:focus-visible .psCoverArt, .psDockTrack .psCoverCard.isActive .psCoverArt { border-color: rgba(255,255,255,0.86); box-shadow: 0 20px 46px rgba(0,0,0,0.46), 0 0 0 2px rgba(255,255,255,0.16); }
+.psDockTrack .psCoverCard strong { width: 100%; margin-top: 7px; display: block; font-size: 0.66rem; line-height: 1.12; font-weight: 560; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.62; }
+.psDockTrack .psCoverCard.isActive strong, .psDockTrack .psCoverCard:hover strong, .psDockTrack .psCoverCard:focus-visible strong { opacity: 0.98; }
+.psKeyboardHint { position: absolute; right: 24px; bottom: 10px; color: rgba(255,255,255,0.38); font-size: 0.72rem; }
+
+.browseSurface, .managementSurface, .settingsSurface, .detailPage { position: relative; z-index: 2; padding: 30px 48px 58px; }
+.browseHeader, .managementHeader, .settingsHeader { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: 20px; }
+.settingsTitleBlock {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.appLogoSettings {
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 16px 30px rgba(0,0,0,0.36));
+}
+.browseHeader h2, .managementHeader h2, .settingsHeader h2 { margin: 6px 0 4px; font-size: 2.1rem; line-height: 1.05; }
+.browseHeader p, .managementHeader p { margin: 0; color: var(--muted); }
+.browseSearch, .managementSearch, .playerInputRow, .volumeRow { display: flex; gap: 10px; align-items: center; }
+input, select, textarea, .wideInput, .compactSelect { min-height: 38px; border-radius: 12px; border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,0.07); padding: 0 12px; outline: none; }
+textarea { width: 100%; min-height: 110px; padding: 12px; resize: vertical; }
+input:focus, select:focus, textarea:focus { border-color: rgba(139,207,255,0.5); box-shadow: 0 0 0 3px rgba(139,207,255,0.12); }
+.filterRows { display: grid; gap: 10px; margin-bottom: 16px; }
+.filterChipRow, .facetLine { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.facetLine span { min-width: 42px; color: var(--muted); font-size: 0.82rem; }
+.resultsPanel, .settingsPanel, .managementPanel { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); backdrop-filter: blur(20px); box-shadow: 0 18px 54px rgba(0,0,0,0.24); }
+.psLibraryClean { max-width: none; padding: 36px clamp(52px, 5.5vw, 86px) 64px; }
+.psLibraryResults { min-height: 0; padding: 14px 0 0; background: transparent; border: 0; box-shadow: none; }
+.sectionHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; color: var(--muted); }
+.sectionHeader h3 { margin: 0; color: var(--text); font-size: 1rem; }
+.resultGrid { display: grid; grid-template-columns: repeat(auto-fill, 168px); justify-content: start; align-items: start; gap: 30px 24px; padding: 0 10px 28px; }
+.libraryCard { width: 168px; min-width: 0; border: 0; color: var(--text); background: transparent; text-align: left; padding: 0; transition: transform 160ms ease, filter 160ms ease; }
+.libraryCard:hover, .libraryCard:focus-visible { transform: translateY(-5px); filter: brightness(1.05); }
+.libraryPoster, .libraryCard .poster, .posterArt, .managementPoster { aspect-ratio: 2 / 3; border-radius: 12px; background: rgba(255,255,255,0.075); background-size: cover; background-position: center; display: grid; place-items: center; border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(0,0,0,0.28); }
+.libraryPoster { position: relative; overflow: hidden; background-image: linear-gradient(160deg, rgba(139,207,255,0.13), rgba(255,255,255,0.035)); }
+.libraryPoster svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.8; color: rgba(255,255,255,0.72); }
+.libraryPoster > span:not(.libraryKindBadge) { margin-top: -18px; color: rgba(255,255,255,0.72); font-size: 0.78rem; font-weight: 720; }
+.libraryKindBadge { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 4px 8px; border-radius: 999px; color: rgba(255,255,255,0.92); background: rgba(4,10,20,0.58); border: 1px solid rgba(255,255,255,0.14); font-size: 0.68rem; font-weight: 760; backdrop-filter: blur(12px); }
+.libraryCard strong { display: block; margin-top: 12px; font-size: 0.94rem; line-height: 1.24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.libraryCard small { display: block; margin-top: 5px; color: var(--muted); font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.mediaRail { margin: 22px 0; }
+.posterTrack { display: flex; gap: 14px; overflow-x: auto; padding: 10px 2px 18px; }
+.posterCard { flex: 0 0 138px; border: 0; background: transparent; color: var(--text); text-align: left; padding: 0; }
+.posterCard .posterArt { width: 138px; }
+.posterCard strong { display: block; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.posterCard small { color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.settingsGrid, .psSettingsGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+.settingsPanel, .psSettingsPanel, .managementPanel { padding: 18px; }
+.panelHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.panelHeader h3 { margin: 0; font-size: 1.02rem; }
+.panelHeader span, .settingsPanel p, .managementPanel p { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+.fieldLabel { display: block; margin: 12px 0 7px; color: rgba(255,255,255,0.72); font-size: 0.82rem; }
+.wideInput { width: 100%; }
+.sourceList, .playerCandidates, .installLinks { display: grid; gap: 8px; }
+.sourceRow { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.sourceRow span { color: var(--muted); font-size: 0.78rem; overflow: hidden; text-overflow: ellipsis; }
+.soundToggle { display: flex; align-items: center; gap: 10px; }
+.volumeRow input { flex: 1; }
+
+.managementToolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.managementTabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -4px 0 14px; }
+.managementTab { min-width: 78px; height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.045); color: rgba(255,255,255,0.76); font-size: 0.82rem; font-weight: 650; }
+.managementTab:hover, .managementTab:focus-visible { border-color: rgba(255,255,255,0.34); color: #fff; }
+.managementTab.isActive { border-color: rgba(118,186,255,0.62); background: linear-gradient(180deg, rgba(84,168,255,0.24), rgba(28,78,145,0.16)); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); }
+.managementModeNotice { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid rgba(118,186,255,0.28); border-radius: 12px; background: rgba(84,168,255,0.08); color: rgba(255,255,255,0.86); }
+.managementModeNotice strong { font-size: 0.88rem; }
+.managementModeNotice span { min-width: 0; color: var(--muted); font-size: 0.78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.managementGrid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.managementList { display: grid; gap: 10px; }
+.managementRow { display: grid; grid-template-columns: 58px 72px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,0.045); }
+.managementPoster { width: 72px; height: 108px; }
+.checkCell { display: grid; gap: 6px; place-items: center; color: var(--muted); }
+.managementTitle strong, .recommendedCandidate strong { display: block; }
+.managementTitle small, .recommendedCandidate small, .pathHint, .inlineStatus { color: var(--muted); font-size: 0.78rem; }
+.inlineStatus.error { color: var(--danger); }
+.managementActions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.managementSide { display: grid; gap: 14px; }
+.twoFields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.detailPage { min-height: calc(100vh - 86px); display: grid; gap: 20px; align-content: start; }
+.detailHero { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: end; }
+.detailPoster { width: 220px; aspect-ratio: 2 / 3; border-radius: 18px; background: rgba(255,255,255,0.08); background-size: cover; background-position: center; box-shadow: var(--shadow); }
+.detailCopy h2 { margin: 8px 0; font-size: 3.2rem; line-height: 1; }
+.detailCopy p { max-width: 860px; color: rgba(255,255,255,0.72); line-height: 1.65; }
+.detailActions, .fileList, .candidateList, .artworkStrip { display: flex; gap: 10px; flex-wrap: wrap; }
+.fileButton, .artworkButton, .candidateCard { border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,0.06); color: var(--text); padding: 10px 12px; }
+.fileButton.isActive, .artworkButton.isActive { border-color: rgba(255,255,255,0.72); background: rgba(255,255,255,0.16); }
+
+@media (max-width: 1180px) {
+  .appNav { padding: 18px 32px 0; }
+  .psHome.psHomeV3.psHomeLean { grid-template-rows: minmax(0, 1fr) 148px 0; }
+  .psHomeLean .psHomeCanvas { padding: 34px 42px 0; gap: 24px; }
+  .psHomeLean .psHeroMeta h2 { font-size: 3.85rem; }
+  .psDockShell.psDockLean { height: 148px; min-height: 148px; max-height: 148px; padding-left: 42px; }
+  .psRailTitle { width: calc(100% - 42px); }
+  .psDockTrack { scroll-padding-inline: 42px; padding-right: 48px; }
+  .managementGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 780px) {
+  .appNav { padding: 14px 18px 0; }
+  .topBar { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .topActions { justify-content: flex-start; }
+  .onboarding { padding: 26px 18px 56px; align-items: start; }
+  .onboarding h2 { font-size: 2.4rem; }
+  .psHome.psHomeV3.psHomeLean { grid-template-rows: minmax(0, 1fr) 132px 0; min-height: calc(100vh - 120px); }
+  .psHomeLean .psHomeCanvas { padding: 22px 18px 0; gap: 18px; }
+  .psTopTabs { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .psTopTabs::-webkit-scrollbar { display: none; }
+  .psHomeTab { height: 34px; padding: 0 12px; font-size: 0.78rem; }
+  .psHomeLean .psHeroMeta { margin-top: 4px; }
+  .psHomeLean .psHeroMeta h2 { font-size: 2.45rem; line-height: 1; }
+  .psHomeLean .psHeroMeta p { font-size: 0.88rem; margin-top: 12px; }
+  .psHomeLean .psHomeActions { margin-top: 18px; }
+  .psHomeLean .psPillButton { min-width: 138px; height: 42px; font-size: 0.9rem; }
+  .psDockShell.psDockLean { height: 132px; min-height: 132px; max-height: 132px; padding: 0 0 14px 18px; }
+  .psRailTitle { width: calc(100% - 18px); }
+  .psDockTrack { height: 100px; max-height: 100px; gap: 10px; padding-top: 8px; scroll-padding-inline: 18px; }
+  .psDockTrack .psCoverCard { flex-basis: 68px; width: 68px; min-width: 68px; max-width: 68px; height: 92px; min-height: 92px; }
+  .psDockTrack .psCoverArt { width: 68px; height: 68px; min-height: 68px; border-radius: 11px; }
+  .psDockTrack .psCoverCard strong { font-size: 0.6rem; }
+  .psKeyboardHint { display: none; }
+  .browseSurface, .managementSurface, .settingsSurface, .detailPage { padding: 18px 18px 34px; }
+  .browseHeader, .managementHeader, .settingsHeader { align-items: stretch; flex-direction: column; }
+  .browseSearch, .managementSearch { flex-direction: column; align-items: stretch; }
+  .resultGrid { grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 26px 20px; }
+  .libraryCard { width: auto; max-width: none; }
+  .detailHero { grid-template-columns: 1fr; }
+  .detailPoster { width: min(220px, 60vw); }
+  .detailCopy h2 { font-size: 2.35rem; }
+  .managementRow { grid-template-columns: 42px 62px minmax(0, 1fr); }
+  .managementActions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+  .twoFields { grid-template-columns: 1fr; }
+}
+/* Phase 11E: PS5-like home filtering, larger dock, softer glass UI. */
+:root {
+  --bg: #07101d;
+  --panel: rgba(18, 28, 44, 0.34);
+  --panel-strong: rgba(18, 28, 44, 0.5);
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --text: rgba(255, 255, 255, 0.95);
+  --muted: rgba(255, 255, 255, 0.64);
+  --shadow: 0 26px 80px rgba(0, 0, 0, 0.38);
+}
+
+body {
+  background: radial-gradient(circle at 72% 26%, rgba(78, 151, 213, 0.18), transparent 34%), linear-gradient(135deg, #07111d 0%, #111827 45%, #05080f 100%);
+}
+
+.localBackdrop {
+  position: fixed;
+  inset: -24px;
+  z-index: -4;
+  background-size: cover;
+  background-position: center;
+  filter: blur(10px) saturate(1.05) brightness(0.72);
+  transform: scale(1.08);
+  opacity: 0.92;
+  transition: background-image 360ms ease, opacity 240ms ease;
+}
+
+.localBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(2, 7, 17, 0.94), rgba(2, 7, 17, 0.52) 46%, rgba(2, 7, 17, 0.24)), linear-gradient(0deg, rgba(2, 7, 17, 0.92), rgba(2, 7, 17, 0.12) 58%);
+}
+
+.ambientLayer {
+  background: radial-gradient(circle at 84% 18%, rgba(112, 194, 255, 0.16), transparent 30%), radial-gradient(circle at 28% 80%, rgba(113, 232, 211, 0.09), transparent 28%);
+}
+
+.ambientLayer::after {
+  background: linear-gradient(90deg, rgba(2, 7, 17, 0.88), rgba(2, 7, 17, 0.36) 52%, rgba(2, 7, 17, 0.1)), linear-gradient(0deg, rgba(2, 7, 17, 0.82), transparent 54%);
+}
+
+.appNav {
+  padding: 24px 62px 0;
+}
+
+.topBar {
+  min-height: 48px;
+}
+
+.topBar h1 {
+  font-size: 1.08rem;
+  font-weight: 720;
+}
+
+.topBar p {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.navButton,
+.filterChip,
+.secondaryButton,
+.linkButton,
+.candidate {
+  border-color: transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.58);
+  box-shadow: none;
+}
+
+.navButton.isActive,
+.filterChip.isActive,
+.candidate.isFound {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(18px);
+}
+
+.primaryButton {
+  color: #101820;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.psHome.psHomeV3.psHomeLean {
+  grid-template-rows: minmax(0, 1fr) 322px 0;
+  min-height: calc(100vh - 72px);
+}
+
+.psHomeLean .psHomeCanvas {
+  padding: 32px 76px 0;
+  gap: 24px;
+}
+
+.psHomeStageMinimal::before {
+  background: linear-gradient(90deg, rgba(2, 7, 17, 0.86), rgba(2, 7, 17, 0.34) 48%, rgba(2, 7, 17, 0.08));
+}
+
+.psTopTabs {
+  width: min(100%, 980px);
+  min-height: 42px;
+  gap: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.psTopTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.psHomeTab {
+  height: 38px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 1.03rem;
+  font-weight: 430;
+  gap: 8px;
+  position: relative;
+}
+
+.psHomeTab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms cubic-bezier(0.2, 0.85, 0.2, 1), opacity 180ms ease;
+  opacity: 0;
+}
+
+.psHomeTab span {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.68rem;
+}
+
+.psHomeTab:hover,
+.psHomeTab:focus-visible {
+  transform: translateY(-2px);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.psHomeTab.isActive {
+  color: #fff;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-weight: 760;
+}
+
+.psHomeTab.isActive::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.psHomeTab.isActive span {
+  color: #111820;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.psHomeLean .psHeroMeta {
+  width: min(100%, 960px);
+  max-width: 960px;
+  margin-top: 8px;
+  align-self: center;
+}
+
+.psHeroBadges .mediaType,
+.psResumeBadge {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.psHomeLean .psHeroMeta h2 {
+  font-size: clamp(3.2rem, 6vw, 5.6rem);
+  line-height: 0.96;
+  font-weight: 760;
+}
+
+.psHomeLean .psHeroMeta p {
+  max-width: 780px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.psHomeLean .psPillButton {
+  min-width: 188px;
+  height: 52px;
+}
+
+.psDockShell.psDockLean {
+  height: 322px;
+  min-height: 322px;
+  max-height: 322px;
+  padding: 0 0 44px 76px;
+  overflow: visible;
+  background: linear-gradient(180deg, rgba(2, 7, 17, 0), rgba(2, 7, 17, 0.48) 44%, rgba(2, 7, 17, 0.9));
+}
+
+.psRailTitle {
+  width: min(100% - 92px, 1360px);
+  height: 28px;
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.86rem;
+}
+
+.psDockTrack {
+  height: 238px;
+  max-height: none;
+  gap: 22px;
+  padding: 12px 120px 52px 4px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-padding-inline: 76px;
+}
+
+.psDockTrack .psCoverCard {
+  flex: 0 0 160px;
+  width: 160px;
+  min-width: 160px;
+  max-width: 160px;
+  height: 214px;
+  min-height: 214px;
+  border-radius: 18px;
+  transform-origin: center top;
+}
+
+.psDockTrack .psCoverCard:hover,
+.psDockTrack .psCoverCard:focus-visible {
+  transform: translateY(-8px) scale(1.045);
+  filter: brightness(1.08) saturate(1.05);
+}
+
+.psDockTrack .psCoverCard.isActive {
+  transform: translateY(-18px) scale(1.14);
+}
+
+.psDockTrack .psCoverArt {
+  width: 160px;
+  height: 160px;
+  min-height: 160px;
+  border-radius: 18px;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.36);
+}
+
+.psDockTrack .psCoverCard.isActive .psCoverArt {
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 28px 78px rgba(0, 0, 0, 0.52), 0 0 0 3px rgba(255, 255, 255, 0.16);
+}
+
+.psCoverArt svg,
+.posterArt svg,
+.managementPoster svg {
+  width: 54px;
+  height: 54px;
+  stroke-width: 1.55;
+}
+
+.psDockTrack .psCoverCard strong {
+  margin-top: 12px;
+  height: 2.45em;
+  font-size: 0.86rem;
+  line-height: 1.22;
+  font-weight: 640;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: 0.84;
+}
+
+.psDockTrack .psCoverCard small {
+  display: block;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.psKeyboardHint {
+  bottom: 14px;
+}
+
+.resultsPanel,
+.settingsPanel,
+.managementPanel {
+  border-color: rgba(255, 255, 255, 0.075);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.2);
+}
+
+.managementRow,
+.fileButton,
+.artworkButton,
+.candidateCard,
+.guideSteps span,
+.emptyState {
+  border-color: rgba(255, 255, 255, 0.075);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+input,
+select,
+textarea,
+.wideInput,
+.compactSelect {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+@media (max-width: 1180px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 228px 0;
+    min-height: calc(100vh - 172px);
+  }
+
+  .psHomeLean .psHomeCanvas {
+    padding: 18px 42px 0;
+    gap: 16px;
+  }
+
+  .psHomeLean .psHeroMeta {
+    margin-top: 0;
+  }
+
+  .psHomeLean .psHeroMeta h2 {
+    font-size: clamp(2.45rem, 5vw, 3.35rem);
+    line-height: 1;
+  }
+
+  .psHomeLean .psHeroMeta p {
+    margin-top: 10px;
+    font-size: 0.94rem;
+    max-height: 2.7em;
+  }
+
+  .psHomeLean .psHomeActions {
+    margin-top: 16px;
+    gap: 10px;
+  }
+
+  .psHomeLean .psPillButton {
+    min-width: 160px;
+    height: 44px;
+  }
+
+  .psDockShell.psDockLean {
+    height: 228px;
+    min-height: 228px;
+    max-height: 228px;
+    padding: 0 0 34px 42px;
+  }
+
+  .psDockTrack {
+    height: 178px;
+    gap: 18px;
+    padding: 8px 72px 40px 2px;
+    scroll-padding-inline: 42px;
+  }
+
+  .psDockTrack .psCoverCard {
+    flex-basis: 132px;
+    width: 132px;
+    min-width: 132px;
+    max-width: 132px;
+    height: 164px;
+    min-height: 164px;
+  }
+
+  .psDockTrack .psCoverCard.isActive {
+    transform: translateY(-12px) scale(1.08);
+  }
+
+  .psDockTrack .psCoverCard small {
+    display: none;
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 132px;
+    height: 132px;
+    min-height: 132px;
+  }
+}
+
+@media (max-width: 780px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 188px 0;
+    min-height: calc(100vh - 168px);
+  }
+
+  .psHomeLean .psHomeCanvas {
+    padding: 18px 18px 0;
+  }
+
+  .psTopTabs {
+    gap: 20px;
+  }
+
+  .psHomeTab {
+    font-size: 0.9rem;
+  }
+
+  .psHomeLean .psHeroMeta h2 {
+    font-size: clamp(2.1rem, 12vw, 3.05rem);
+  }
+
+  .psDockShell.psDockLean {
+    height: 188px;
+    min-height: 188px;
+    max-height: 188px;
+    padding: 0 0 22px 18px;
+  }
+
+  .psDockTrack {
+    height: 144px;
+    gap: 14px;
+    padding: 10px 42px 28px 2px;
+    scroll-padding-inline: 18px;
+  }
+
+  .psDockTrack .psCoverCard {
+    flex-basis: 96px;
+    width: 96px;
+    min-width: 96px;
+    max-width: 96px;
+    height: 134px;
+    min-height: 134px;
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 96px;
+    height: 96px;
+    min-height: 96px;
+    border-radius: 14px;
+  }
+
+  .psDockTrack .psCoverCard strong {
+    margin-top: 8px;
+    font-size: 0.68rem;
+  }
+
+  .psDockTrack .psCoverCard small {
+    display: none;
+  }
+}
+
+
+
+/* Phase 11F: softer controls and stable PS5-like library/detail actions. */
+.psFilterPanel {
+  width: min(100%, 1280px);
+  margin: 16px 0 22px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.028));
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(22px);
+}
+
+.psFilterBar {
+  gap: 10px;
+  padding: 4px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.psFilterBar::-webkit-scrollbar { display: none; }
+
+.psFilterChip {
+  min-height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.68);
+  white-space: nowrap;
+  transition: transform 170ms cubic-bezier(0.2, 0.85, 0.2, 1), background 170ms ease, color 170ms ease, border-color 170ms ease, box-shadow 170ms ease;
+}
+
+.psFilterChip:hover,
+.psFilterChip:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.11);
+  color: #fff;
+}
+
+.psFilterChip.isActive {
+  color: #08111d;
+  border-color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.22);
+}
+
+.psFacetLine {
+  min-height: 36px;
+  padding: 4px 6px 0;
+  gap: 8px;
+}
+
+.psFacetLine > span { color: rgba(255, 255, 255, 0.44); }
+
+.psFacetLine .psFilterChip {
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.58);
+  background: transparent;
+}
+
+.psIconBackButton {
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: transparent;
+  background: rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+.psIconBackButton::before {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  left: 18px;
+  top: 17px;
+  border-left: 2px solid rgba(255, 255, 255, 0.92);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.92);
+  transform: rotate(45deg);
+}
+
+.psIconBackButton:hover,
+.psIconBackButton:focus-visible {
+  transform: translateY(-2px) scale(1.04);
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.psGlassButton,
+.psSegmentedControl .assetButton {
+  min-height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.065);
+  box-shadow: none;
+  backdrop-filter: blur(18px);
+  transition: transform 170ms cubic-bezier(0.2, 0.85, 0.2, 1), background 170ms ease, border-color 170ms ease, color 170ms ease;
+}
+
+.psGlassButton:hover,
+.psGlassButton:focus-visible,
+.psSegmentedControl .assetButton:hover,
+.psSegmentedControl .assetButton:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.psPrimaryAction {
+  min-width: 190px;
+  height: 54px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 207, 255, 0.38);
+  color: rgba(248, 251, 255, 0.98);
+  background: linear-gradient(180deg, rgba(123, 186, 255, 0.34), rgba(55, 105, 176, 0.24));
+  font-size: 1.02rem;
+  box-shadow: 0 22px 64px rgba(29, 92, 164, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.psSegmentedControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(18px);
+}
+
+.psSegmentedControl .assetButton {
+  min-width: 82px;
+  padding: 0 14px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.psSegmentedControl .assetButton.isActive {
+  color: rgba(255, 255, 255, 0.96);
+  background: rgba(139, 207, 255, 0.18);
+  border-color: rgba(139, 207, 255, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 28px rgba(16, 78, 132, 0.18);
+}
+
+.psDetailActions { gap: 12px; }
+.psUserAssetBar { align-items: center; gap: 12px; }
+
+@media (max-width: 780px) {
+  .psFilterPanel { padding: 8px; border-radius: 14px; }
+  .psFilterChip { min-height: 34px; padding: 0 13px; font-size: 0.82rem; }
+  .psIconBackButton { width: 42px; height: 42px; min-height: 42px; }
+  .psIconBackButton::before { left: 16px; top: 15px; }
+  .psPrimaryAction { min-width: 150px; height: 48px; }
+  .psSegmentedControl { width: 100%; }
+  .psSegmentedControl .assetButton { flex: 1 1 0; min-width: 0; }
+}
+
+/* Keep the home hero and dock constrained to the viewport while the rail scrolls internally. */
+.psHome.psHomeV3.psHomeLean,
+.psHomeLean .psHomeCanvas,
+.psDockShell.psDockLean,
+.psDockTrack {
+  width: 100%;
+  max-width: 100vw;
+  min-width: 0;
+}
+
+.psDockTrack {
+  contain: layout paint;
+}
+
+/* Phase 11G: smoother dock interaction and unified detail playback controls. */
+.psDockTrack {
+  scroll-behavior: smooth;
+  overscroll-behavior-inline: contain;
+  cursor: default;
+}
+
+.psDockTrack .psCoverCard {
+  will-change: transform, filter;
+}
+
+.psDockTrack .psCoverCard:active {
+  transform: translateY(-14px) scale(1.105);
+}
+
+.psDetailPage {
+  min-height: calc(100vh - 72px);
+  padding-bottom: 52px;
+}
+
+.psDetailActionCluster {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.psDetailActionCluster .psGlassButton,
+.psDetailActionCluster .psPrimaryAction,
+.psMarkWatchedButton {
+  height: 52px;
+  min-height: 52px;
+  border-radius: 999px;
+  padding-inline: 22px;
+  font-weight: 680;
+}
+
+.psSecondaryAction {
+  min-width: 148px;
+}
+
+.psFavoriteButton {
+  min-width: 136px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding-inline: 18px;
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.psFavoriteButton span {
+  font-size: 1.12rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 160ms ease, transform 160ms ease, text-shadow 160ms ease;
+}
+
+.psFavoriteButton.isActive {
+  color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(200, 59, 47, 0.48);
+  background: rgba(200, 59, 47, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 42px rgba(98, 23, 18, 0.22);
+}
+
+.psFavoriteButton.isActive span {
+  color: #c83b2f;
+  transform: scale(1.08);
+  text-shadow: 0 0 18px rgba(200, 59, 47, 0.42);
+}
+
+.psCompleteButton {
+  min-width: 128px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-size: 0.88rem;
+  font-weight: 720;
+  letter-spacing: 0;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.psCompleteButton::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.psCompleteButton.isActive {
+  color: rgba(255, 255, 255, 0.96);
+  border-style: solid;
+  border-color: rgba(127, 231, 210, 0.44);
+  background: rgba(127, 231, 210, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 34px rgba(16, 104, 92, 0.2);
+}
+
+.psCompleteButton.isActive::before {
+  background: #7fe7d2;
+  box-shadow: 0 0 0 4px rgba(127, 231, 210, 0.12), 0 0 18px rgba(127, 231, 210, 0.34);
+  transform: scale(1.12);
+}
+
+.psDetailStateBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.psDetailFileSummary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+.psDetailFileSummary span {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 680;
+}
+
+.psDetailFileSummary small {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.78rem;
+}
+
+.psDetailPlaybackArea {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 380px);
+  gap: 18px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.psPlayablePicker {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.psSeasonSwitcher {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(157, 205, 245, 0.14);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(12, 25, 45, 0.72), rgba(5, 12, 24, 0.58));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 18px 54px rgba(0, 7, 20, 0.26);
+}
+
+.psSeasonSwitcherHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: rgba(185, 209, 232, 0.62);
+  font-size: 0.74rem;
+  font-weight: 760;
+}
+
+.psSeasonButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.psSeasonButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 96px;
+  padding: 5px 12px 5px 6px;
+  border: 1px solid rgba(187, 222, 255, 0.14);
+  border-radius: 12px;
+  color: rgba(232, 244, 255, 0.84);
+  background: rgba(9, 20, 36, 0.64);
+  font-size: 0.78rem;
+  font-weight: 760;
+  text-align: left;
+}
+
+.psSeasonButton:not(:disabled):hover,
+.psSeasonButton:not(:disabled):focus-visible {
+  border-color: rgba(177, 221, 255, 0.42);
+  background: rgba(28, 59, 92, 0.72);
+}
+
+.psSeasonButton.isActive {
+  border-color: rgba(190, 228, 255, 0.5);
+  color: rgba(250, 253, 255, 0.98);
+  background: linear-gradient(180deg, rgba(61, 118, 169, 0.78), rgba(22, 54, 88, 0.74));
+  box-shadow: 0 14px 38px rgba(24, 80, 130, 0.28), inset 0 1px rgba(255, 255, 255, 0.16);
+  opacity: 1;
+}
+
+.psSeasonButtonThumb {
+  display: grid;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 36px;
+  place-items: center;
+  border-radius: 7px;
+  color: rgba(255, 255, 255, 0.72);
+  background-color: rgba(255, 255, 255, 0.08);
+  background-position: center;
+  background-size: cover;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  font-size: 0.62rem;
+  font-weight: 820;
+}
+
+.psSeasonButtonText {
+  overflow: hidden;
+  max-width: 92px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.psPlayableGroup {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.psPlayableGroupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px;
+}
+
+.psPlayableGroupHeader span {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 720;
+}
+
+.psPlayableGroupHeader small {
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 0.78rem;
+}
+
+.psPlayableGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.psPlayableCard {
+  min-height: 0;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.64);
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.psPlayableCard:hover,
+.psPlayableCard:focus-visible {
+  color: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.psPlayableCard.isSelected {
+  color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(139, 207, 255, 0.22);
+  background: rgba(139, 207, 255, 0.08);
+  box-shadow: inset 2px 0 0 rgba(139, 207, 255, 0.66);
+}
+
+.psPlayableCard strong,
+.psPlayableCard span,
+.psPlayableCard small {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.psPlayableCard strong {
+  font-size: 0.78rem;
+  font-weight: 720;
+  white-space: nowrap;
+}
+
+.psPlayableCard span {
+  margin-top: 4px;
+  line-height: 1.28;
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.psPlayableCard small {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.psPlayableCard.isSelected small {
+  color: rgba(214, 234, 255, 0.58);
+}
+
+.psMetadataColumn {
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .psDetailPlaybackArea {
+    grid-template-columns: 1fr;
+  }
+
+  .psDetailActionCluster .psGlassButton,
+  .psDetailActionCluster .psPrimaryAction,
+  .psMarkWatchedButton {
+    height: 48px;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .psDetailActionCluster,
+  .psDetailStateBar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .psDetailActionCluster .psGlassButton,
+  .psDetailActionCluster .psPrimaryAction,
+  .psFavoriteButton,
+  .psSegmentedControl,
+  .psDetailFileSummary {
+    width: 100%;
+  }
+
+  .psPlayableGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Phase 11H: precise dock hover zones and smaller PS5-like media tile corners. */
+.psDockTrack .psCoverCard {
+  border-radius: 10px;
+}
+
+.psDockTrack .psCoverArt {
+  border-radius: 10px;
+}
+
+.psDockTrack .psCoverCard.isActive .psCoverArt {
+  box-shadow: 0 26px 74px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+
+.psPlayableGroup.isSingle .psPlayableGrid {
+  grid-template-columns: minmax(240px, 420px);
+}
+
+.psPlayableGroup.isSingle .psPlayableCard {
+  min-height: 0;
+}
+
+@media (max-width: 780px) {
+  .psDockTrack .psCoverCard,
+  .psDockTrack .psCoverArt {
+    border-radius: 8px;
+  }
+
+  .psPlayableGroup.isSingle .psPlayableGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Phase 11I: larger PS5-like media dock with safer hover space and calmer edge scrolling. */
+.psHome.psHomeV3.psHomeLean {
+  grid-template-rows: minmax(0, 1fr) 408px 0;
+  min-height: calc(100vh - 72px);
+}
+
+.psDockShell.psDockLean {
+  height: 408px;
+  min-height: 408px;
+  max-height: 408px;
+  padding: 0 0 62px 76px;
+  overflow: visible;
+}
+
+.psRailTitle {
+  height: 32px;
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+
+.psDockTrack {
+  height: 324px;
+  gap: 30px;
+  padding: 34px 160px 66px 4px;
+  overflow-x: auto;
+  overflow-y: visible;
+  contain: layout;
+  scroll-padding-inline: 82px;
+}
+
+.psDockTrack .psCoverCard {
+  flex: 0 0 224px;
+  width: 224px;
+  min-width: 224px;
+  max-width: 224px;
+  height: 306px;
+  min-height: 306px;
+  border-radius: 12px;
+  transform-origin: center top;
+}
+
+.psDockTrack .psCoverCard:hover,
+.psDockTrack .psCoverCard:focus-visible {
+  transform: translateY(-10px) scale(1.035);
+  filter: brightness(1.08) saturate(1.05);
+}
+
+.psDockTrack .psCoverCard.isActive {
+  transform: translateY(-22px) scale(1.095);
+}
+
+.psDockTrack .psCoverCard:active {
+  transform: translateY(-18px) scale(1.07);
+}
+
+.psDockTrack .psCoverArt {
+  width: 224px;
+  height: 224px;
+  min-height: 224px;
+  border-radius: 12px;
+  box-shadow: 0 26px 68px rgba(0, 0, 0, 0.42);
+}
+
+.psDockTrack .psCoverCard.isActive .psCoverArt {
+  box-shadow: 0 32px 86px rgba(0, 0, 0, 0.54), 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.psDockTrack .psCoverCard strong {
+  margin-top: 14px;
+  height: 2.38em;
+  font-size: 0.96rem;
+  line-height: 1.19;
+}
+
+.psDockTrack .psCoverCard small {
+  margin-top: 6px;
+  font-size: 0.74rem;
+}
+
+.psCoverRuntime {
+  display: block;
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 0.72rem;
+  font-weight: 560;
+  line-height: 1.1;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.psKeyboardHint {
+  bottom: 10px;
+}
+
+@media (max-width: 1180px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 304px 0;
+    min-height: calc(100vh - 152px);
+  }
+
+  .psDockShell.psDockLean {
+    height: 304px;
+    min-height: 304px;
+    max-height: 304px;
+    padding: 0 0 46px 42px;
+  }
+
+  .psDockTrack {
+    height: 244px;
+    gap: 22px;
+    padding: 24px 94px 48px 2px;
+    scroll-padding-inline: 46px;
+  }
+
+  .psDockTrack .psCoverCard {
+    flex-basis: 176px;
+    width: 176px;
+    min-width: 176px;
+    max-width: 176px;
+    height: 238px;
+    min-height: 238px;
+  }
+
+  .psDockTrack .psCoverCard.isActive {
+    transform: translateY(-16px) scale(1.075);
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 176px;
+    height: 176px;
+    min-height: 176px;
+  }
+
+  .psDockTrack .psCoverCard strong {
+    font-size: 0.84rem;
+  }
+
+  .psDockTrack .psCoverCard small {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 232px 0;
+    min-height: calc(100vh - 154px);
+  }
+
+  .psDockShell.psDockLean {
+    height: 232px;
+    min-height: 232px;
+    max-height: 232px;
+    padding: 0 0 28px 18px;
+  }
+
+  .psDockTrack {
+    height: 180px;
+    gap: 16px;
+    padding: 18px 54px 34px 2px;
+    scroll-padding-inline: 18px;
+  }
+
+  .psDockTrack .psCoverCard {
+    flex-basis: 126px;
+    width: 126px;
+    min-width: 126px;
+    max-width: 126px;
+    height: 170px;
+    min-height: 170px;
+    border-radius: 8px;
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 126px;
+    height: 126px;
+    min-height: 126px;
+    border-radius: 8px;
+  }
+
+  .psDockTrack .psCoverCard.isActive {
+    transform: translateY(-10px) scale(1.055);
+  }
+
+  .psDockTrack .psCoverCard strong {
+    margin-top: 9px;
+    font-size: 0.72rem;
+  }
+
+  .psDockTrack .psCoverCard small {
+    display: none;
+  }
+}
+
+
+/* Phase 11I fit pass: keep the larger dock inside short windows. */
+@media (max-width: 1180px) and (max-height: 700px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 268px 0;
+    min-height: calc(100vh - 72px);
+  }
+
+  .psHomeLean .psHomeCanvas {
+    padding-top: 12px;
+    gap: 10px;
+  }
+
+  .psHomeLean .psHeroMeta h2 {
+    font-size: clamp(2.05rem, 4.4vw, 2.85rem);
+  }
+
+  .psHomeLean .psHeroMeta p {
+    max-height: 2.35em;
+  }
+
+  .psHomeLean .psHomeActions {
+    margin-top: 12px;
+  }
+
+  .psDockShell.psDockLean {
+    height: 268px;
+    min-height: 268px;
+    max-height: 268px;
+    padding-bottom: 34px;
+  }
+
+  .psDockTrack {
+    height: 210px;
+    gap: 20px;
+    padding-top: 16px;
+    padding-bottom: 34px;
+  }
+
+  .psDockTrack .psCoverCard {
+    flex-basis: 162px;
+    width: 162px;
+    min-width: 162px;
+    max-width: 162px;
+    height: 205px;
+    min-height: 205px;
+  }
+
+  .psDockTrack .psCoverCard.isActive {
+    transform: translateY(-12px) scale(1.07);
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 162px;
+    height: 162px;
+    min-height: 162px;
+  }
+
+  .psDockTrack .psCoverCard strong {
+    margin-top: 10px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 218px 0;
+    min-height: calc(100vh - 72px);
+  }
+
+  .psDockShell.psDockLean {
+    height: 218px;
+    min-height: 218px;
+    max-height: 218px;
+    padding-bottom: 22px;
+  }
+
+  .psDockTrack {
+    height: 166px;
+    padding-top: 14px;
+    padding-bottom: 26px;
+  }
+
+  .psDockTrack .psCoverCard {
+    flex-basis: 122px;
+    width: 122px;
+    min-width: 122px;
+    max-width: 122px;
+    height: 162px;
+    min-height: 162px;
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 122px;
+    height: 122px;
+    min-height: 122px;
+  }
+
+  .psDockTrack .psCoverCard.isActive {
+    transform: translateY(-8px) scale(1.045);
+  }
+}
+
+
+/* Phase 11I mobile fit pass: prevent the enlarged dock from pushing below the viewport. */
+@media (max-width: 780px) {
+  .psHomeLean .psHomeCanvas {
+    min-height: 0;
+    overflow: hidden;
+    padding-top: 10px;
+    gap: 10px;
+  }
+
+  .psHomeLean .psHeroMeta p,
+  .psHomeLean .psHomeActions .statusLine {
+    display: none;
+  }
+
+  .psHomeLean .psHomeActions {
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  .psDockTrack .psCoverCard {
+    flex-basis: 118px;
+    width: 118px;
+    min-width: 118px;
+    max-width: 118px;
+    height: 154px;
+    min-height: 154px;
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 118px;
+    height: 118px;
+    min-height: 118px;
+  }
+
+  .psDockTrack .psCoverCard strong {
+    margin-top: 8px;
+    font-size: 0.7rem;
+  }
+}
+
+
+@media (max-width: 780px) {
+  .psHome.psHomeV3.psHomeLean {
+    min-height: calc(100vh - 168px);
+  }
+}
+/* Phase 11J: calmer dock navigation, drag scrolling, and unclipped card lift layer. */
+.psHome.psHomeV3.psHomeLean {
+  grid-template-rows: minmax(0, 1fr) 456px 0;
+  min-height: calc(100vh - 72px);
+}
+
+.psDockShell.psDockLean {
+  height: 456px;
+  min-height: 456px;
+  max-height: 456px;
+  padding: 0 0 54px 76px;
+  overflow: hidden;
+}
+
+.psDockTrack.psDockViewport {
+  display: block;
+  height: 372px;
+  max-height: 372px;
+  padding: 28px 168px 106px 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  contain: layout;
+  cursor: grab;
+  touch-action: pan-x;
+  scroll-behavior: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 112px;
+  user-select: none;
+}
+
+.psDockTrack.psDockViewport.isDragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+
+.psDockTrackInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  min-width: max-content;
+  overflow: visible;
+}
+
+.psDockTrackInner::before,
+.psDockTrackInner::after {
+  content: "";
+  flex: 0 0 0;
+  width: 0;
+  height: 1px;
+}
+
+.psDockTrackInner::after {
+  flex-basis: 260px;
+  width: 260px;
+}
+
+.psDockSpacer {
+  flex: 0 0 auto;
+  height: 1px;
+  pointer-events: none;
+}
+
+.psDockTrack .psCoverCard,
+.psDockTrack .psCoverCard:hover,
+.psDockTrack .psCoverCard:focus-visible,
+.psDockTrack .psCoverCard.isActive,
+.psDockTrack .psCoverCard:active {
+  flex: 0 0 240px;
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
+  height: 294px;
+  min-height: 294px;
+  padding: 0;
+  border-radius: 10px;
+  transform: none;
+  filter: none;
+  overflow: visible;
+  contain: none;
+  scroll-snap-align: center;
+}
+
+.psCoverLiftLayer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform-origin: center top;
+  transition: transform 220ms cubic-bezier(0.16, 0.86, 0.24, 1), opacity 180ms ease;
+  will-change: transform;
+}
+
+.psDockTrack .psCoverCard:hover .psCoverLiftLayer,
+.psDockTrack .psCoverCard:focus-visible .psCoverLiftLayer {
+  transform: translateY(-10px) scale(1.035);
+}
+
+.psDockTrack .psCoverCard.isActive .psCoverLiftLayer {
+  transform: translateY(-18px) scale(1.085);
+}
+
+.psDockTrack .psCoverCard:active .psCoverLiftLayer {
+  transform: translateY(-14px) scale(1.055);
+}
+
+.psDockTrack.psDockViewport.isDragging .psCoverLiftLayer {
+  transition-duration: 120ms;
+}
+
+.psDockTrack .psCoverArt {
+  position: relative;
+  display: grid;
+  width: 240px;
+  height: 240px;
+  min-height: 240px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.psCoverKindBadge {
+  display: inline-flex;
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  height: 22px;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid rgba(255,255,255,0.36);
+  border-radius: 999px;
+  background: rgba(4,10,18,0.66);
+  color: rgba(255,255,255,0.94);
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.26);
+  backdrop-filter: blur(10px);
+}
+
+.psDockTrack .psCoverCard strong {
+  display: -webkit-box;
+  width: 100%;
+  height: 2.38em;
+  margin-top: 12px;
+  overflow: hidden;
+  white-space: normal;
+  text-overflow: clip;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.psDockTrack .psCoverCard small {
+  display: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1180px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 328px 0;
+    min-height: calc(100vh - 112px);
+  }
+
+  .psDockShell.psDockLean {
+    height: 328px;
+    min-height: 328px;
+    max-height: 328px;
+    padding: 0 0 38px 42px;
+  }
+
+  .psDockTrack.psDockViewport {
+    height: 258px;
+    max-height: 258px;
+    padding: 20px 96px 70px 12px;
+    scroll-padding-inline: 66px;
+  }
+
+  .psDockTrackInner {
+    gap: 22px;
+  }
+
+  .psDockTrackInner::before,
+  .psDockTrackInner::after {
+    flex-basis: 0;
+    width: 0;
+  }
+
+  .psDockTrackInner::after {
+    flex-basis: 168px;
+    width: 168px;
+  }
+
+  .psDockTrack .psCoverCard,
+  .psDockTrack .psCoverCard:hover,
+  .psDockTrack .psCoverCard:focus-visible,
+  .psDockTrack .psCoverCard.isActive,
+  .psDockTrack .psCoverCard:active {
+    flex-basis: 176px;
+    width: 176px;
+    min-width: 176px;
+    max-width: 176px;
+    height: 214px;
+    min-height: 214px;
+  }
+
+  .psDockTrack .psCoverCard.isActive .psCoverLiftLayer {
+    transform: translateY(-12px) scale(1.065);
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 176px;
+    height: 176px;
+    min-height: 176px;
+  }
+
+}
+
+@media (max-width: 1180px) and (max-height: 700px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 268px 0;
+  }
+
+  .psDockShell.psDockLean {
+    height: 268px;
+    min-height: 268px;
+    max-height: 268px;
+    padding-bottom: 20px;
+  }
+
+  .psDockTrack.psDockViewport {
+    height: 214px;
+    max-height: 214px;
+    padding-top: 18px;
+    padding-bottom: 42px;
+  }
+
+  .psDockTrack .psCoverCard,
+  .psDockTrack .psCoverCard:hover,
+  .psDockTrack .psCoverCard:focus-visible,
+  .psDockTrack .psCoverCard.isActive,
+  .psDockTrack .psCoverCard:active {
+    flex-basis: 162px;
+    width: 162px;
+    min-width: 162px;
+    max-width: 162px;
+    height: 196px;
+    min-height: 196px;
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 162px;
+    height: 162px;
+    min-height: 162px;
+  }
+}
+
+@media (max-width: 780px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 226px 0;
+    min-height: calc(100vh - 168px);
+  }
+
+  .psDockShell.psDockLean {
+    height: 226px;
+    min-height: 226px;
+    max-height: 226px;
+    padding: 0 0 22px 18px;
+  }
+
+  .psDockTrack.psDockViewport {
+    height: 172px;
+    max-height: 172px;
+    padding: 12px 54px 34px 8px;
+    scroll-padding-inline: 28px;
+  }
+
+  .psDockTrackInner {
+    gap: 16px;
+  }
+
+  .psDockTrack .psCoverCard,
+  .psDockTrack .psCoverCard:hover,
+  .psDockTrack .psCoverCard:focus-visible,
+  .psDockTrack .psCoverCard.isActive,
+  .psDockTrack .psCoverCard:active {
+    flex-basis: 118px;
+    width: 118px;
+    min-width: 118px;
+    max-width: 118px;
+    height: 145px;
+    min-height: 145px;
+    border-radius: 8px;
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 118px;
+    height: 118px;
+    min-height: 118px;
+    border-radius: 8px;
+  }
+
+  .psDockTrackInner::before,
+  .psDockTrackInner::after {
+    flex-basis: 0;
+    width: 0;
+  }
+
+  .psDockTrackInner::after {
+    flex-basis: 132px;
+    width: 132px;
+  }
+
+  .psCoverKindBadge {
+    left: 6px;
+    bottom: 6px;
+    max-width: calc(100% - 12px);
+    height: 20px;
+    padding: 0 8px;
+    font-size: 0.62rem;
+  }
+
+  .psDockTrack .psCoverCard.isActive .psCoverLiftLayer {
+    transform: translateY(-7px) scale(1.04);
+  }
+}
+/* Phase 11J compact fit correction: preserve active lift bottom space in short windows. */
+@media (max-width: 1180px) and (max-height: 700px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 288px 0;
+  }
+
+  .psDockShell.psDockLean {
+    height: 288px;
+    min-height: 288px;
+    max-height: 288px;
+    padding-bottom: 28px;
+  }
+
+  .psDockTrack.psDockViewport {
+    height: 236px;
+    max-height: 236px;
+    padding-top: 18px;
+    padding-bottom: 60px;
+  }
+}
+/* Phase 11J edge zones: rail-level scroll affordance without making card edges unstable. */
+.psDockEdgeZone {
+  position: absolute;
+  top: 46px;
+  bottom: 54px;
+  width: 28px;
+  z-index: 7;
+  pointer-events: auto;
+}
+
+.psDockEdgeLeft {
+  left: 0;
+}
+
+.psDockEdgeRight {
+  right: 0;
+}
+
+@media (max-width: 1180px) {
+  .psDockEdgeZone {
+    top: 44px;
+    bottom: 38px;
+    width: 24px;
+  }
+}
+
+@media (max-width: 780px) {
+  .psDockEdgeZone {
+    top: 40px;
+    bottom: 22px;
+    width: 18px;
+  }
+}
+.psDockEdgeZone {
+  display: none;
+}
+
+/* Phase 11K: tighter home dock and cohesive settings controls. */
+.psHome.psHomeV3.psHomeLean {
+  grid-template-rows: minmax(0, 1fr) 392px 0;
+}
+
+.psDockShell.psDockLean {
+  height: 392px;
+  min-height: 392px;
+  max-height: 392px;
+  padding-bottom: 42px;
+}
+
+.psDockTrack.psDockViewport {
+  height: 322px;
+  max-height: 322px;
+  padding-top: 24px;
+  padding-bottom: 84px;
+}
+
+.settingsSurface.psSettingsSurface {
+  padding-top: 26px;
+}
+
+.psSettingsPanel {
+  border-radius: 16px;
+  border-color: rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.035));
+}
+
+.psSettingsPanel .panelActions {
+  margin-top: 14px;
+}
+
+.metadataAdvanced {
+  margin-top: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.14);
+  padding: 10px 12px 12px;
+}
+
+.metadataAdvanced summary {
+  cursor: pointer;
+  color: rgba(238, 247, 255, 0.88);
+  font-size: 0.84rem;
+  font-weight: 720;
+}
+
+.metadataAdvanced[open] summary {
+  margin-bottom: 10px;
+}
+
+.settingsAction {
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0 16px;
+  color: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: none;
+  transition: transform 160ms cubic-bezier(0.2, 0.85, 0.2, 1), border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.settingsAction:hover,
+.settingsAction:focus-visible {
+  transform: translateY(-2px);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.settingsActionPrimary {
+  color: rgba(238, 247, 255, 0.96);
+  border-color: rgba(139, 207, 255, 0.36);
+  background: linear-gradient(180deg, rgba(139, 207, 255, 0.2), rgba(64, 118, 184, 0.18));
+  font-weight: 720;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.settingsActionPrimary:hover,
+.settingsActionPrimary:focus-visible {
+  color: #fff;
+  border-color: rgba(162, 219, 255, 0.52);
+  background: linear-gradient(180deg, rgba(162, 219, 255, 0.28), rgba(77, 136, 204, 0.24));
+}
+
+.settingsSegmented {
+  min-height: 42px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.settingsExitBehavior {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.settingsSegment {
+  min-height: 34px;
+  border: 0;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.62);
+  background: transparent;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.settingsSegment:hover,
+.settingsSegment:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.settingsSegment.isActive {
+  color: rgba(238, 247, 255, 0.96);
+  background: linear-gradient(180deg, rgba(139, 207, 255, 0.2), rgba(65, 117, 184, 0.18));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.12), 0 8px 22px rgba(15, 34, 58, 0.28);
+  font-weight: 720;
+}
+
+.exitPromptOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(2, 7, 14, 0.58);
+  backdrop-filter: blur(18px);
+}
+
+.exitPromptDialog {
+  position: relative;
+  width: min(480px, calc(100vw - 44px));
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: linear-gradient(180deg, rgba(18, 32, 50, 0.96), rgba(8, 17, 30, 0.96));
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.48), inset 0 1px rgba(255, 255, 255, 0.12);
+  padding: 30px;
+}
+
+.exitPromptDialog h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.exitPromptClose {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.74);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.exitPromptRemember {
+  margin: 22px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(230, 240, 252, 0.78);
+  font-size: 0.92rem;
+}
+
+.exitPromptRemember input {
+  width: 18px;
+  height: 18px;
+  accent-color: #8bcfff;
+}
+
+.exitPromptActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+select.wideInput,
+select.compactSelect {
+  color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(18, 28, 44, 0.92);
+}
+
+select option {
+  color: rgba(242, 247, 255, 0.94);
+  background: #172133;
+}
+
+.playerCandidates {
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  margin-top: 12px;
+}
+
+.playerCandidates .candidate {
+  min-height: 84px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.032));
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.playerCandidates .candidateMain {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+
+.playerCandidates .candidateMain:disabled {
+  cursor: default;
+}
+
+.playerCandidates .candidateMain span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 760;
+}
+
+.playerCandidates .candidateMain small {
+  flex: 0 0 auto;
+  color: rgba(139, 207, 255, 0.9);
+  font-size: 0.7rem;
+  font-weight: 720;
+}
+
+.playerCandidates .candidatePath {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playerCandidates .candidateDownload {
+  justify-self: start;
+  min-height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 207, 255, 0.28);
+  padding: 0 12px;
+  color: rgba(238, 247, 255, 0.94);
+  background: rgba(139, 207, 255, 0.1);
+  font-weight: 720;
+}
+
+.playerCandidates .candidateDownload:hover,
+.playerCandidates .candidateDownload:focus-visible {
+  border-color: rgba(139, 207, 255, 0.5);
+  background: rgba(139, 207, 255, 0.18);
+}
+
+.playerCandidates .candidate.isFound {
+  border-color: rgba(139, 207, 255, 0.2);
+}
+
+.playerCandidates .candidate.isSelected {
+  color: #fff;
+  border-color: rgba(139, 207, 255, 0.52);
+  background: linear-gradient(180deg, rgba(139, 207, 255, 0.16), rgba(67, 125, 193, 0.1));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.12), 0 14px 32px rgba(16, 46, 86, 0.2);
+}
+
+.playerCandidates .candidate.isMissing {
+  border-style: dashed;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.soundToggle {
+  min-height: 36px;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.soundToggle input {
+  width: 17px;
+  height: 17px;
+  accent-color: #8bcfff;
+}
+
+.volumeRow {
+  gap: 12px;
+}
+
+.volumeRow span {
+  min-width: 52px;
+  min-height: 30px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.075);
+  font-size: 0.78rem;
+  font-weight: 680;
+}
+
+.settingsRange {
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+}
+
+.settingsRange::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(139, 207, 255, 0.82) 0 var(--volumePercent), rgba(255, 255, 255, 0.13) var(--volumePercent) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.34);
+}
+
+.settingsRange::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(167, 219, 255, 0.72);
+  background: linear-gradient(180deg, rgba(236, 247, 255, 0.96), rgba(142, 198, 237, 0.92));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 0 5px rgba(139, 207, 255, 0.11);
+}
+
+.settingsRange:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), 0 0 0 5px rgba(139, 207, 255, 0.22);
+}
+
+@media (max-width: 1180px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 314px 0;
+  }
+
+  .psDockShell.psDockLean {
+    height: 314px;
+    min-height: 314px;
+    max-height: 314px;
+    padding-bottom: 34px;
+  }
+
+  .psDockTrack.psDockViewport {
+    height: 256px;
+    max-height: 256px;
+    padding-top: 18px;
+    padding-bottom: 66px;
+  }
+}
+
+@media (max-width: 1180px) and (max-height: 700px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 268px 0;
+  }
+
+  .psDockShell.psDockLean {
+    height: 268px;
+    min-height: 268px;
+    max-height: 268px;
+    padding-bottom: 20px;
+  }
+
+  .psDockTrack.psDockViewport {
+    height: 214px;
+    max-height: 214px;
+    padding-bottom: 42px;
+  }
+}
+
+@media (max-width: 780px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 226px 0;
+  }
+
+  .psDockShell.psDockLean {
+    height: 226px;
+    min-height: 226px;
+    max-height: 226px;
+    padding-bottom: 28px;
+  }
+
+  .psDockTrack.psDockViewport {
+    height: 176px;
+    max-height: 176px;
+    padding-top: 10px;
+    padding-bottom: 38px;
+  }
+
+  .settingsSegmented {
+    grid-template-columns: 1fr;
+    border-radius: 16px;
+  }
+}
+
+/* Final command-bar overrides keep the global chrome compact after legacy theme layers. */
+.appNav {
+  padding: 18px 48px 0;
+  pointer-events: none;
+}
+.topBar.psCommandBar {
+  min-height: 52px;
+  flex-direction: row;
+  align-items: center;
+  width: min(100%, 860px);
+  margin: 0 auto;
+  padding: 6px;
+  gap: 16px;
+  pointer-events: auto;
+}
+.psIconNav {
+  flex: 1;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+.psNavIconButton.navButton {
+  min-width: 42px;
+  height: 42px;
+  border-color: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.055);
+  color: rgba(255,255,255,0.74);
+  box-shadow: none;
+}
+.psNavIconButton.navButton:hover,
+.psNavIconButton.navButton:focus-visible {
+  color: #fff;
+  border-color: rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.13);
+}
+.psNavIconButton.navButton.isActive {
+  color: #fff;
+  border-color: rgba(255,255,255,0.32);
+  background: rgba(255,255,255,0.16);
+}
+
+@media (max-width: 780px) {
+  .appNav { padding: 12px 14px 0; }
+  .topBar.psCommandBar {
+    width: 100%;
+    min-height: 48px;
+    gap: 6px;
+  }
+  .appMark {
+    min-width: 44px;
+    padding: 0 4px;
+  }
+  .appMark span { display: none; }
+  .appLogoNav {
+    width: 28px;
+    height: 28px;
+  }
+  .appMark strong { display: none; }
+  .psIconNav { gap: 5px; }
+  .psNavIconButton.navButton,
+  .navStatusMenu summary,
+  .powerMenu summary {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+  .psNavIconButton span,
+  .navStatusMenu summary span,
+  .powerMenu summary span {
+    display: none;
+  }
+}
+
+/* Phase 11L: right-anchored home tools, dark library selection, and row-based settings. */
+.appNavHome {
+  padding-top: 18px;
+  text-align: right;
+}
+
+.topBar.psHomeCommandBar {
+  display: inline-flex;
+  justify-content: flex-start;
+  width: max-content;
+  min-width: 0;
+  max-width: calc(100vw - 84px);
+  margin-left: auto;
+  margin-right: clamp(42px, 6vw, 86px);
+  padding: 5px;
+  gap: 6px;
+  border-color: rgba(255, 255, 255, 0.085);
+  background: rgba(5, 10, 18, 0.34);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.2);
+}
+
+.psHomeCommandBar .appMark {
+  display: none;
+}
+
+.psHomeCommandBar .navStatusMenu {
+  display: none;
+}
+
+.psHomeCommandBar .psIconNav {
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.psHomeCommandBar .psNavIconButton.navButton,
+.psHomeCommandBar .navStatusMenu summary,
+.psHomeCommandBar .powerMenu summary {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.psHomeCommandBar .psNavIconButton span,
+.psHomeCommandBar .navStatusMenu summary span,
+.psHomeCommandBar .powerMenu summary span {
+  display: none;
+}
+
+.psHomeCommandBar .psNavIconButton.navButton svg,
+.psHomeCommandBar .navStatusMenu svg,
+.psHomeCommandBar .powerMenu svg {
+  width: 18px;
+  height: 18px;
+}
+
+.psHomeCommandBar .psNavIconButton.navButton.isActive {
+  background: rgba(139, 207, 255, 0.14);
+  border-color: rgba(139, 207, 255, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(28, 83, 126, 0.18);
+}
+
+.psLibraryClean .psFilterPanel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.048), rgba(255, 255, 255, 0.022));
+}
+
+.psLibraryClean .psFilterChip.isActive {
+  color: rgba(238, 247, 255, 0.96);
+  border-color: rgba(139, 207, 255, 0.36);
+  background: rgba(139, 207, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 28px rgba(31, 88, 130, 0.2);
+}
+
+.psLibraryClean .psFilterChip.isActive::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #8bcfff;
+  box-shadow: 0 0 14px rgba(139, 207, 255, 0.48);
+}
+
+.settingsSurface.psSettingsSurface {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: 28px 48px 58px;
+}
+
+.psSettingsSurface .settingsHeader {
+  margin-bottom: 18px;
+}
+
+.settingsGrid.psSettingsGrid {
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.028));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(22px);
+  overflow: hidden;
+}
+
+.settingsGroupLabel {
+  padding: 18px 22px 8px;
+  color: rgba(139, 207, 255, 0.78);
+  font-size: 0.76rem;
+  font-weight: 780;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, rgba(139, 207, 255, 0.08), transparent 58%);
+}
+
+.settingsGrid.psSettingsGrid .psSettingsPanel {
+  display: grid;
+  grid-template-columns: minmax(190px, 270px) minmax(0, 1fr);
+  column-gap: 28px;
+  row-gap: 8px;
+  align-items: center;
+  margin: 0;
+  padding: 20px 22px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.settingsGrid.psSettingsGrid .psSettingsPanel:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.settingsGrid.psSettingsGrid .psSettingsPanel:last-child {
+  border-bottom: 0;
+}
+
+.settingsGrid.psSettingsGrid .panelHeader {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  margin: 0;
+}
+
+.settingsGrid.psSettingsGrid .panelHeader h3 {
+  margin: 0 0 5px;
+  font-size: 1rem;
+}
+
+.settingsGrid.psSettingsGrid .panelHeader span {
+  display: block;
+  font-size: 0.76rem;
+}
+
+.settingsGrid.psSettingsGrid .psSettingsPanel > p {
+  grid-column: 1;
+  grid-row: 2 / span 4;
+  max-width: 260px;
+  margin: 0;
+}
+
+.settingsGrid.psSettingsGrid .psSettingsPanel > :not(.panelHeader):not(p) {
+  grid-column: 2;
+}
+
+.settingsGrid.psSettingsGrid .fieldLabel {
+  margin-top: 0;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.76rem;
+}
+
+.settingsGrid.psSettingsGrid .sourceList,
+.settingsGrid.psSettingsGrid .playerCandidates {
+  margin-top: 0;
+}
+
+.settingsGrid.psSettingsGrid .playerInputRow,
+.settingsGrid.psSettingsGrid .volumeRow {
+  width: 100%;
+}
+
+.settingsGrid.psSettingsGrid .playerInputRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.settingsGrid.psSettingsGrid .playerInputRow input,
+.settingsGrid.psSettingsGrid .wideInput {
+  width: 100%;
+}
+
+.settingsGrid.psSettingsGrid .playerInputRow input {
+  min-width: 0;
+}
+
+.settingsGrid.psSettingsGrid .playerInputRow button {
+  min-width: 88px;
+  white-space: nowrap;
+}
+
+.settingsGrid.psSettingsGrid .panelActions {
+  margin-top: 6px;
+}
+
+.cacheInfoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cacheInfoGrid span,
+.cachePathBlock {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(2, 10, 22, 0.28);
+}
+
+.cacheInfoGrid small,
+.cachePathBlock small {
+  display: block;
+  margin-bottom: 4px;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.cacheInfoGrid strong {
+  color: rgba(245, 249, 255, 0.94);
+  font-size: 0.92rem;
+}
+
+.cachePathBlock span {
+  display: block;
+  overflow: hidden;
+  color: rgba(224, 236, 248, 0.82);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .settingsSurface.psSettingsSurface {
+    padding: 22px 18px 42px;
+  }
+
+  .settingsGrid.psSettingsGrid .psSettingsPanel {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+    padding: 18px;
+  }
+
+  .settingsGrid.psSettingsGrid .panelHeader,
+  .settingsGrid.psSettingsGrid .psSettingsPanel > p,
+  .settingsGrid.psSettingsGrid .psSettingsPanel > :not(.panelHeader):not(p) {
+    grid-column: 1;
+    grid-row: auto;
+    max-width: none;
+  }
+
+  .cacheInfoGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .topBar.psHomeCommandBar {
+    margin-right: 14px;
+    width: auto;
+  }
+}
+
+/* Phase 11M: controlled top chrome popovers and softer screen motion. */
+.screenViewport {
+  position: relative;
+  z-index: 1;
+}
+
+.screenPane {
+  animation: screenPaneIn 190ms cubic-bezier(0.18, 0.86, 0.24, 1) both;
+  will-change: opacity, transform, filter;
+}
+
+@keyframes screenPaneIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.996);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.navStatusMenu,
+.powerMenu {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.navStatusTrigger,
+.powerMenuTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.055);
+  transition: transform 160ms cubic-bezier(0.2, 0.85, 0.2, 1), background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.navStatusTrigger:hover,
+.navStatusTrigger:focus-visible,
+.navStatusMenu.isOpen .navStatusTrigger,
+.powerMenuTrigger:hover,
+.powerMenuTrigger:focus-visible,
+.powerMenu.isOpen .powerMenuTrigger {
+  transform: translateY(-2px);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.navStatusTrigger svg,
+.powerMenuTrigger svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navStatusTrigger > span:not(.statusDot),
+.powerMenuTrigger > span {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 180ms ease, opacity 160ms ease;
+}
+
+.navStatusTrigger:hover > span:not(.statusDot),
+.navStatusTrigger:focus-visible > span:not(.statusDot),
+.navStatusMenu.isOpen .navStatusTrigger > span:not(.statusDot),
+.powerMenuTrigger:hover > span,
+.powerMenuTrigger:focus-visible > span,
+.powerMenu.isOpen .powerMenuTrigger > span {
+  max-width: 72px;
+  opacity: 1;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  margin-right: -3px;
+  border-radius: 50%;
+  background: #8fe6d2;
+  box-shadow: 0 0 14px rgba(143, 230, 210, 0.52);
+}
+
+.statusDot.isBusy {
+  background: #8bcfff;
+  box-shadow: 0 0 16px rgba(139, 207, 255, 0.62);
+  animation: statusDotPulse 900ms ease-in-out infinite alternate;
+}
+
+@keyframes statusDotPulse {
+  from { transform: scale(0.78); opacity: 0.62; }
+  to { transform: scale(1.12); opacity: 1; }
+}
+
+.navStatusPanel,
+.powerMenuPanel {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.985);
+  transform-origin: top right;
+  transition: opacity 150ms ease, transform 170ms cubic-bezier(0.18, 0.86, 0.24, 1);
+}
+
+.navStatusMenu.isOpen .navStatusPanel,
+.powerMenu.isOpen .powerMenuPanel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.navStatusPanel {
+  width: min(286px, calc(100vw - 32px));
+  padding: 12px;
+  border-radius: 16px;
+  border-color: rgba(255, 255, 255, 0.13);
+  background: rgba(7, 12, 22, 0.72);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.36), inset 0 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px) saturate(1.08);
+}
+
+.navStatusHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.navStatusHeader strong {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.navStatusHeader span {
+  min-height: 22px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 8px;
+  color: rgba(218, 244, 255, 0.86);
+  background: rgba(139, 207, 255, 0.12);
+  font-size: 0.68rem;
+  font-weight: 720;
+}
+
+.navStatusGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.navStatusGrid span {
+  min-width: 0;
+  border-radius: 11px;
+  padding: 8px 6px;
+  background: rgba(255, 255, 255, 0.065);
+  text-align: center;
+}
+
+.navStatusGrid strong {
+  display: block;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 0.94rem;
+}
+
+.navStatusGrid small {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 0.64rem;
+  white-space: nowrap;
+}
+
+.navStatusPanel p {
+  margin: 10px 2px 0;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.powerMenuPanel {
+  width: 168px;
+  border-radius: 16px;
+  background: rgba(7, 12, 22, 0.86);
+  backdrop-filter: blur(22px) saturate(1.08);
+}
+
+.powerMenuPanel button {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  border-radius: 11px;
+}
+
+.powerMenuPanel button:nth-child(2) {
+  color: rgba(255, 205, 196, 0.9);
+}
+
+.psHomeCommandBar .navStatusMenu {
+  display: block;
+}
+
+.psHomeCommandBar .navStatusTrigger,
+.psHomeCommandBar .powerMenuTrigger {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.psHomeCommandBar .navStatusTrigger > span:not(.statusDot),
+.psHomeCommandBar .powerMenuTrigger > span {
+  display: none;
+}
+
+.psHomeCommandBar .navStatusTrigger svg,
+.psHomeCommandBar .powerMenuTrigger svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 780px) {
+  .navStatusTrigger,
+  .powerMenuTrigger {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .navStatusTrigger > span:not(.statusDot),
+  .powerMenuTrigger > span {
+    display: none;
+  }
+
+  .navStatusPanel {
+    right: -44px;
+    width: min(282px, calc(100vw - 28px));
+  }
+
+  .navStatusGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screenPane,
+  .statusDot.isBusy {
+    animation: none;
+  }
+
+  .screenPane,
+  .navStatusPanel,
+  .powerMenuPanel,
+  .navStatusTrigger,
+  .powerMenuTrigger {
+    transition: none;
+  }
+}
+
+/* Phase 11N: fixed-right chrome, richer opaque status, calmer detail spacing, and natural route motion. */
+::view-transition-old(root) {
+  animation: viewRouteOut 120ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: viewRouteIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes viewRouteOut {
+  from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  to { opacity: 0; transform: translateY(-5px) scale(0.998); filter: blur(2px); }
+}
+
+@keyframes viewRouteIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.995); filter: blur(8px); }
+  62% { opacity: 1; filter: blur(0); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.screenPane {
+  animation: screenPaneIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes screenPaneIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.995);
+    filter: blur(8px);
+  }
+  64% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.appNav.appNavFloating {
+  padding: 18px 48px 0;
+  text-align: right;
+  pointer-events: none;
+}
+
+.topBar.psFloatingCommandBar {
+  display: inline-flex;
+  justify-content: flex-start;
+  width: max-content;
+  min-width: 0;
+  max-width: calc(100vw - 84px);
+  margin-left: auto;
+  margin-right: clamp(42px, 6vw, 86px);
+  padding: 5px;
+  gap: 6px;
+  border-color: rgba(255, 255, 255, 0.085);
+  background: rgba(5, 10, 18, 0.38);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.22);
+  pointer-events: auto;
+}
+
+.psFloatingCommandBar .appMark {
+  display: none;
+}
+
+.psFloatingCommandBar .psIconNav {
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.psFloatingCommandBar .psNavIconButton.navButton,
+.psFloatingCommandBar .navStatusTrigger,
+.psFloatingCommandBar .powerMenuTrigger {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.psFloatingCommandBar .psNavIconButton span,
+.psFloatingCommandBar .navStatusTrigger > span:not(.statusDot),
+.psFloatingCommandBar .powerMenuTrigger > span {
+  display: none;
+}
+
+.navStatusPanel {
+  width: min(380px, calc(100vw - 32px));
+  background: #070c16;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.46), inset 0 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: none;
+}
+
+.navStatusGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.navStatusGrid span {
+  padding: 9px 7px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.navStatusGrid strong {
+  font-size: 0.9rem;
+}
+
+.navStatusGrid small {
+  font-size: 0.62rem;
+}
+
+.navStatusPanel p {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.psIconBackButton {
+  display: inline-grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.9);
+  overflow: visible;
+}
+
+.psIconBackButton::before {
+  display: none;
+}
+
+.psIconBackButton svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.psIconBackButton span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.psDetailPage {
+  padding: 36px 56px 64px;
+}
+
+.psDetailStage {
+  display: grid;
+  gap: 28px;
+  width: min(100%, 1220px);
+  margin: 0 auto;
+}
+
+.psDetailHero {
+  display: grid;
+  grid-template-columns: minmax(220px, 248px) minmax(0, 1fr);
+  gap: 42px;
+  align-items: end;
+}
+
+.psDetailPoster {
+  width: min(248px, 28vw);
+  min-width: 220px;
+}
+
+.psDetailCopy h2 {
+  margin-top: 10px;
+  font-size: clamp(2.45rem, 5.2vw, 4.4rem);
+}
+
+.psDetailCopy .overview {
+  max-width: 820px;
+}
+
+.psDetailPlaybackArea {
+  margin-top: 26px;
+  gap: 24px;
+}
+
+@media (max-width: 980px) {
+  .psDetailPage {
+    padding: 28px 28px 52px;
+  }
+
+  .psDetailHero {
+    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .psDetailPoster {
+    width: min(220px, 34vw);
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 780px) {
+  .appNav.appNavFloating {
+    padding: 12px 14px 0;
+  }
+
+  .topBar.psFloatingCommandBar {
+    margin-right: 14px;
+    max-width: calc(100vw - 28px);
+  }
+
+  .navStatusPanel {
+    right: -44px;
+    width: min(330px, calc(100vw - 28px));
+  }
+
+  .navStatusGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .psDetailHero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .psDetailPoster {
+    width: min(210px, 58vw);
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  .screenPane {
+    animation: none;
+  }
+}
+
+/* Phase 11O: calmer switching, leaner status, louder default output, and denser detail content. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+.screenPane {
+  animation: screenPaneIn 165ms cubic-bezier(0.2, 0.82, 0.22, 1) both;
+  will-change: opacity, transform;
+}
+
+@keyframes screenPaneIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.powerMenuPanel button:nth-child(2) {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.powerMenuPanel button:nth-child(3) {
+  color: rgba(255, 205, 196, 0.92);
+}
+
+.navStatusPanel {
+  width: min(336px, calc(100vw - 32px));
+  padding: 13px;
+}
+
+.navStatusGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.navStatusGrid span {
+  min-height: 58px;
+  display: grid;
+  align-content: center;
+  padding: 8px 6px;
+}
+
+.navStatusGrid strong {
+  font-size: 0.92rem;
+  line-height: 1.05;
+}
+
+.navStatusGrid small {
+  font-size: 0.62rem;
+}
+
+.navStatusPanel p {
+  margin-top: 9px;
+  -webkit-line-clamp: 1;
+}
+
+.psDetailPosterColumn {
+  display: grid;
+  gap: 14px;
+  align-self: stretch;
+}
+
+.psDetailFactGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.psDetailFactGrid span,
+.psDetailInfoDeck article,
+.psSinglePlaybackCard {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(7, 12, 22, 0.54);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.07), 0 14px 36px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+.psDetailFactGrid span {
+  min-height: 58px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.psDetailFactGrid small,
+.psDetailInfoDeck span,
+.psSinglePlaybackCard header span {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.68rem;
+  font-weight: 720;
+}
+
+.psDetailFactGrid strong,
+.psDetailInfoDeck strong {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.psDetailInfoDeck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 900px;
+  margin-top: 18px;
+}
+
+.psDetailInfoDeck article {
+  min-height: 92px;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  border-radius: 14px;
+  padding: 13px 14px;
+}
+
+.psDetailInfoDeck small,
+.psSinglePlaybackCard header small,
+.psSinglePlaybackCard p {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.74rem;
+  line-height: 1.42;
+  text-overflow: ellipsis;
+}
+
+.psSinglePlaybackCard {
+  min-height: 168px;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.psSinglePlaybackCard header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.psSinglePlaybackCard strong {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1rem;
+}
+
+.psSinglePlaybackCard p {
+  max-width: 720px;
+  margin: 0;
+  white-space: normal;
+}
+
+@media (max-width: 980px) {
+  .psDetailInfoDeck {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .psDetailFactGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .psSinglePlaybackCard header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Phase 11P: cleaner local-runtime metadata and a cooler PS5-inspired blue-grey finish. */
+:root {
+  --bg: #020711;
+  --panel: rgba(7, 15, 30, 0.72);
+  --panel-strong: rgba(8, 17, 34, 0.9);
+  --line: rgba(154, 204, 246, 0.14);
+  --line-strong: rgba(178, 224, 255, 0.38);
+  --text: rgba(246, 251, 255, 0.96);
+  --muted: rgba(188, 208, 229, 0.7);
+  --soft: rgba(88, 150, 216, 0.12);
+  --accent: #b9e5ff;
+  --accent-dark: #06111f;
+  --blue: #78c0ff;
+  --teal: #a5d9ff;
+  --shadow: 0 32px 90px rgba(0, 8, 22, 0.5);
+}
+
+body {
+  background:
+    linear-gradient(112deg, rgba(52, 112, 192, 0.16), transparent 46%),
+    linear-gradient(135deg, #020711 0%, #071629 48%, #02050d 100%);
+}
+
+.localBackdrop {
+  filter: saturate(0.92) contrast(1.05) brightness(0.7);
+  opacity: 0.78;
+}
+
+.localBackdrop::after {
+  background:
+    linear-gradient(90deg, rgba(1, 5, 13, 0.96), rgba(5, 18, 36, 0.72) 40%, rgba(4, 14, 28, 0.3) 76%),
+    linear-gradient(0deg, rgba(1, 5, 13, 0.92), rgba(6, 19, 37, 0.24) 58%);
+}
+
+.ambientLayer {
+  background:
+    linear-gradient(120deg, rgba(9, 28, 54, 0.42), rgba(3, 8, 17, 0) 54%),
+    linear-gradient(0deg, rgba(4, 12, 24, 0.7), rgba(4, 12, 24, 0));
+}
+
+.ambientLayer::after {
+  background:
+    linear-gradient(90deg, rgba(160, 214, 255, 0.09), transparent 24%, rgba(108, 166, 230, 0.08) 68%, transparent),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 34%);
+}
+
+.psHomeRuntime,
+.psCoverRuntime {
+  display: none !important;
+}
+
+.psHeroMeta p,
+.detailMeta,
+.libraryCard small,
+.psSinglePlaybackCard header small,
+.psPlayableCard small {
+  color: rgba(213, 230, 247, 0.76);
+  letter-spacing: 0;
+}
+
+.psHeroMeta h2,
+.psDetailCopy h2 {
+  color: rgba(249, 252, 255, 0.98);
+  text-shadow: 0 18px 48px rgba(0, 8, 22, 0.46);
+}
+
+.psHeroBadges .mediaType,
+.psResumeBadge,
+.psCoverKindBadge,
+.libraryKindBadge {
+  background: rgba(5, 15, 30, 0.72);
+  border-color: rgba(178, 224, 255, 0.28);
+  color: rgba(238, 248, 255, 0.94);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 12px 34px rgba(0, 7, 18, 0.28);
+}
+
+.psHomeTab {
+  background: rgba(9, 19, 36, 0.54);
+  border-color: rgba(150, 199, 240, 0.14);
+  color: rgba(209, 226, 244, 0.72);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.psHomeTab:hover,
+.psHomeTab:focus-visible {
+  background: rgba(16, 35, 63, 0.7);
+  border-color: rgba(168, 218, 255, 0.34);
+  color: rgba(246, 251, 255, 0.95);
+}
+
+.psHomeTab.isActive {
+  background: linear-gradient(180deg, rgba(91, 164, 238, 0.46), rgba(24, 63, 113, 0.4));
+  border-color: rgba(185, 229, 255, 0.58);
+  color: #f8fcff;
+  box-shadow: 0 16px 44px rgba(34, 116, 216, 0.25), inset 0 1px rgba(255, 255, 255, 0.24);
+}
+
+.psHomeLean .psHomePlayButton,
+.psPlayButton,
+.primaryButton {
+  background: linear-gradient(180deg, rgba(102, 181, 255, 0.54), rgba(28, 78, 145, 0.44));
+  border-color: rgba(177, 225, 255, 0.56);
+  color: rgba(250, 253, 255, 0.98);
+  box-shadow: 0 20px 60px rgba(28, 105, 205, 0.3), inset 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.psHomeLean .psHomeDetailButton,
+.psGlassButton,
+.settingsAction,
+.filterChip,
+.psPillButton,
+input,
+select,
+textarea {
+  background: rgba(7, 17, 33, 0.64);
+  border-color: rgba(158, 208, 249, 0.16);
+  color: rgba(232, 243, 255, 0.86);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.psHomeLean .psHomeDetailButton:hover,
+.psGlassButton:hover,
+.settingsAction:hover,
+.filterChip:hover,
+.psPillButton:hover {
+  background: rgba(16, 36, 65, 0.74);
+  border-color: rgba(178, 224, 255, 0.32);
+}
+
+.psDockShell.psDockLean {
+  background: linear-gradient(180deg, rgba(2, 7, 16, 0), rgba(4, 12, 24, 0.62) 56%, rgba(3, 9, 18, 0.92));
+}
+
+.psDockTrack .psCoverArt,
+.libraryPoster,
+.psDetailPoster {
+  border-color: rgba(165, 215, 255, 0.16);
+  background-color: rgba(7, 16, 30, 0.58);
+  box-shadow: 0 24px 72px rgba(0, 7, 18, 0.45), inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.psDockTrack .psCoverArt svg {
+  width: 68px;
+  height: 68px;
+  stroke-width: 1.45;
+}
+
+.psDockTrack .psCoverCard.isActive .psCoverArt {
+  border-color: rgba(192, 231, 255, 0.88);
+  box-shadow:
+    0 34px 92px rgba(0, 10, 26, 0.58),
+    0 0 0 2px rgba(173, 224, 255, 0.34),
+    0 0 34px rgba(84, 168, 255, 0.24);
+}
+
+.psDockTrack .psCoverCard strong {
+  color: rgba(238, 247, 255, 0.92);
+  text-shadow: 0 12px 28px rgba(0, 7, 18, 0.54);
+}
+
+.resultsPanel,
+.settingsPanel,
+.managementPanel,
+.psSettingsPanel,
+.psDetailFactGrid span,
+.psDetailInfoDeck article,
+.psSinglePlaybackCard,
+.metadataPanel,
+.metadataCandidate,
+.psPlayableCard {
+  border-color: rgba(157, 205, 245, 0.14);
+  background: linear-gradient(180deg, rgba(12, 25, 45, 0.74), rgba(5, 12, 24, 0.62));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 26px 80px rgba(0, 7, 20, 0.32);
+}
+
+.psDetailFactGrid small,
+.psDetailInfoDeck span,
+.psSinglePlaybackCard header span,
+.settingsGroupLabel,
+.sectionHeader span {
+  color: rgba(185, 209, 232, 0.62);
+}
+
+.psDetailFactGrid strong,
+.psDetailInfoDeck strong,
+.psSinglePlaybackCard strong,
+.libraryCard strong {
+  color: rgba(247, 251, 255, 0.94);
+}
+
+.psCompleteButton.isActive,
+.psFavoriteButton.isActive {
+  border-color: rgba(190, 228, 255, 0.36);
+  background: rgba(10, 24, 43, 0.72);
+}
+
+.psFavoriteButton.isActive span {
+  color: #d73f32;
+}
+
+.navStatusPanel,
+.powerMenuPanel {
+  border-color: rgba(166, 214, 252, 0.2);
+  background: rgb(4, 12, 24);
+  box-shadow: 0 26px 78px rgba(0, 8, 20, 0.46), inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Phase 11Q: tighter PS home rhythm, continuous dock space, and clearer local runtime status. */
+.psHome.psHomeV3.psHomeLean {
+  grid-template-rows: minmax(0, 1fr) 430px 0;
+}
+
+.psHomeLean .psHomeCanvas {
+  grid-template-rows: auto auto;
+  align-content: start;
+  gap: 0;
+  padding-top: 30px;
+}
+
+.psHomeLean .psHeroMeta {
+  align-self: start;
+  margin-top: clamp(122px, 15vh, 168px);
+}
+
+.psTopTabs {
+  width: min(100%, 920px);
+  min-height: 36px;
+  gap: 22px;
+  padding: 0 2px 7px;
+  border-bottom: 1px solid rgba(151, 202, 244, 0.08);
+  background: linear-gradient(90deg, rgba(9, 27, 51, 0.14), rgba(9, 27, 51, 0));
+}
+
+.psHomeTab {
+  height: 34px;
+  min-width: 0;
+  padding: 0 2px 7px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(190, 210, 232, 0.62);
+  box-shadow: none;
+  backdrop-filter: none;
+  font-size: 0.92rem;
+  font-weight: 560;
+}
+
+.psHomeTab::before {
+  content: "";
+  position: absolute;
+  inset: 2px -9px 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(145, 205, 255, 0.22), rgba(53, 118, 198, 0.1));
+  box-shadow: 0 12px 34px rgba(39, 122, 221, 0.15);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.psHomeTab::after {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(152, 218, 255, 0), rgba(201, 238, 255, 0.96), rgba(98, 181, 255, 0.36));
+  box-shadow: 0 0 18px rgba(122, 197, 255, 0.34);
+}
+
+.psHomeTab > * {
+  position: relative;
+  z-index: 1;
+}
+
+.psHomeTab span {
+  height: 18px;
+  min-width: 18px;
+  padding: 0 6px;
+  background: rgba(134, 179, 222, 0.13);
+  color: rgba(218, 234, 249, 0.66);
+  font-size: 0.66rem;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.psHomeTab:hover,
+.psHomeTab:focus-visible {
+  transform: translateY(-1px);
+  background: transparent;
+  color: rgba(245, 251, 255, 0.92);
+}
+
+.psHomeTab:hover::before,
+.psHomeTab:focus-visible::before,
+.psHomeTab.isActive::before {
+  opacity: 1;
+}
+
+.psHomeTab.isActive {
+  background: linear-gradient(180deg, rgba(76, 154, 234, 0.16), rgba(18, 54, 98, 0.1));
+  border: 0;
+  color: #f8fcff;
+  box-shadow: none;
+  font-weight: 780;
+}
+
+.psHomeTab.isActive span {
+  color: #082038;
+  background: rgba(224, 244, 255, 0.94);
+}
+
+.psHeroBadges .mediaType,
+.psResumeBadge {
+  background: rgba(6, 17, 33, 0.6);
+  border-color: rgba(176, 224, 255, 0.24);
+}
+
+.psHomeLean .psHeroMeta p {
+  margin-top: 12px;
+  color: rgba(218, 233, 248, 0.76);
+}
+
+.psHomeLean .psHomeActions {
+  margin-top: 25px;
+}
+
+.psDockShell.psDockLean {
+  margin-top: 0;
+  padding-top: 40px;
+  height: 470px;
+  min-height: 470px;
+  max-height: 470px;
+  background:
+    linear-gradient(180deg, rgba(2, 7, 16, 0), rgba(3, 10, 22, 0.05) 28%, rgba(3, 10, 20, 0.48) 74%, rgba(2, 6, 13, 0.9) 100%);
+}
+
+.psDockShell.psDockLean::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(117, 181, 243, 0.055), rgba(117, 181, 243, 0) 34%),
+    linear-gradient(180deg, rgba(177, 223, 255, 0.018), transparent 42%);
+}
+
+.psRailTitle {
+  color: rgba(210, 229, 247, 0.56);
+  font-size: 0.78rem;
+}
+
+.psRailTitle span {
+  font-weight: 620;
+}
+
+.psRailTitle strong {
+  color: rgba(206, 225, 244, 0.42);
+}
+
+.psDockTrack.psDockViewport {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 980px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 263px 0;
+    height: calc(100vh - 72px);
+    min-height: 0;
+    max-height: calc(100vh - 72px);
+  }
+
+  .psHomeLean .psHomeCanvas {
+    padding-top: 24px;
+  }
+
+  .psHomeLean .psHeroMeta {
+    margin-top: 14px;
+  }
+
+  .psTopTabs {
+    gap: 16px;
+  }
+
+  .psHomeLean .psHeroMeta h2 {
+    font-size: clamp(2.8rem, 7vw, 3.45rem);
+  }
+
+  .psHeroBadges {
+    margin-bottom: 10px;
+  }
+
+  .psHomeLean .psHeroMeta p {
+    margin-top: 8px;
+  }
+
+  .psHomeLean .psHomeActions {
+    margin-top: 18px;
+  }
+
+  .psDockShell.psDockLean {
+    height: 263px;
+    min-height: 263px;
+    max-height: 263px;
+    padding-top: 10px;
+  }
+
+  .psRailTitle {
+    height: 22px;
+    margin-bottom: 4px;
+  }
+
+  .psDockTrack.psDockViewport {
+    height: 220px;
+    max-height: 220px;
+    padding-top: 16px;
+    padding-bottom: 42px;
+  }
+}
+
+@media (max-width: 780px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 330px 0;
+  }
+
+  .psHomeLean .psHeroMeta {
+    margin-top: 24px;
+  }
+
+  .psDockShell.psDockLean {
+    margin-top: -20px;
+    padding-top: 20px;
+    height: 350px;
+    min-height: 350px;
+    max-height: 350px;
+  }
+}
+
+/* Phase 11R: single cinematic home stage with top-row channels and layered PS-like depth. */
+body {
+  background:
+    linear-gradient(112deg, #020711 0%, #08172a 42%, #030811 100%),
+    #020711;
+}
+
+.appShell::before,
+.appShell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.appShell::before {
+  z-index: -3;
+  background:
+    linear-gradient(126deg, rgba(72, 139, 213, 0.18) 0%, rgba(72, 139, 213, 0.035) 32%, transparent 58%),
+    linear-gradient(24deg, transparent 0%, rgba(156, 211, 255, 0.06) 43%, transparent 62%),
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 82px);
+  opacity: 0.92;
+}
+
+.appShell::after {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(1, 5, 13, 0.88), rgba(4, 15, 29, 0.46) 43%, rgba(3, 10, 20, 0.2) 78%),
+    linear-gradient(0deg, rgba(1, 6, 14, 0.72), rgba(2, 8, 18, 0.08) 62%);
+}
+
+.localBackdrop {
+  opacity: 0.62;
+  filter: saturate(0.96) contrast(1.04) brightness(0.72);
+}
+
+.localBackdrop::after {
+  background:
+    linear-gradient(90deg, rgba(1, 5, 13, 0.92), rgba(3, 13, 28, 0.56) 45%, rgba(3, 12, 24, 0.2) 82%),
+    linear-gradient(0deg, rgba(1, 5, 13, 0.78), rgba(2, 9, 19, 0.08) 62%);
+}
+
+.localBackdrop.isPosterBackdrop {
+  inset: -8vh -8vw;
+  background-size: min(54vh, 36vw) auto;
+  background-repeat: no-repeat;
+  background-position: 72% 44%;
+  filter: blur(24px) saturate(1.08) contrast(1.02) brightness(0.58);
+  opacity: 0.74;
+  transform: scale(1.18);
+}
+
+.localBackdrop.isPosterBackdrop::after {
+  background:
+    radial-gradient(circle at 72% 44%, rgba(122, 182, 238, 0.18), transparent 28%),
+    linear-gradient(90deg, rgba(1, 5, 13, 0.95), rgba(3, 13, 28, 0.66) 45%, rgba(3, 12, 24, 0.28) 82%),
+    linear-gradient(0deg, rgba(1, 5, 13, 0.86), rgba(2, 9, 19, 0.14) 62%);
+}
+
+.ambientLayer {
+  background:
+    linear-gradient(118deg, rgba(14, 45, 82, 0.26), transparent 44%),
+    linear-gradient(36deg, transparent 16%, rgba(102, 168, 235, 0.08) 50%, transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 120px);
+  opacity: 1;
+}
+
+.ambientLayer::after {
+  background:
+    linear-gradient(90deg, rgba(1, 5, 13, 0.54), rgba(3, 13, 27, 0.2) 52%, rgba(1, 5, 13, 0.18)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 34%);
+}
+
+.topBar.psHomeCommandBar {
+  background: rgba(4, 12, 24, 0.34);
+  border-color: rgba(171, 218, 255, 0.12);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 18px 52px rgba(0, 7, 18, 0.22);
+}
+
+.psTopTabs {
+  position: fixed;
+  top: 31px;
+  left: 76px;
+  z-index: 30;
+  width: min(calc(100vw - 460px), 980px);
+  padding-bottom: 6px;
+  border-bottom-color: rgba(160, 214, 255, 0.1);
+  background: transparent;
+}
+
+.psHomeLean .psHomeCanvas {
+  padding-top: 0;
+}
+
+.psHomeLean .psHeroMeta {
+  margin-top: clamp(176px, 21vh, 230px);
+}
+
+.psHomeStageMinimal::before,
+.psDockShell.psDockLean,
+.psDockShell.psDockLean::before {
+  background: transparent;
+}
+
+.psDockShell.psDockLean::after {
+  content: "";
+  position: absolute;
+  inset: -80px 0 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(4, 14, 27, 0.13) 34%, rgba(2, 8, 18, 0.72) 100%),
+    repeating-linear-gradient(90deg, rgba(150, 203, 244, 0.028) 0 1px, transparent 1px 108px);
+}
+
+@media (max-width: 980px) {
+  .psTopTabs {
+    top: 28px;
+    left: 42px;
+    width: min(calc(100vw - 330px), 560px);
+    gap: 14px;
+  }
+
+  .psHomeLean .psHomeCanvas {
+    padding-top: 0;
+  }
+
+  .psHomeLean .psHeroMeta {
+    margin-top: 92px;
+  }
+}
+
+@media (max-width: 780px) {
+  .psTopTabs {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    z-index: 1;
+  }
+
+  .psHomeLean .psHomeCanvas {
+    padding-top: 20px;
+  }
+
+  .psHomeLean .psHeroMeta {
+    margin-top: 18px;
+  }
+}
+
+.psHomeTopLeft {
+  position: fixed;
+  top: 10px;
+  left: 76px;
+  z-index: 31;
+  display: grid;
+  gap: 14px;
+  width: min(calc(100vw - 460px), 980px);
+  pointer-events: none;
+}
+
+.psHomeTopLeft .appBrandLockup,
+.psHomeTopLeft .psTopTabs {
+  pointer-events: auto;
+}
+
+.homeBrandLockup {
+  gap: 10px;
+  transform: translateX(-2px);
+}
+
+.appLogoHomeBrand {
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 14px 28px rgba(0,0,0,0.4));
+}
+
+.homeBrandLockup .appBrandTitleCn {
+  font-size: 2.18rem;
+}
+
+.homeBrandLockup .appBrandTitleEn {
+  font-size: 1.2rem;
+}
+
+.psHomeTopLeft .psTopTabs {
+  position: static;
+  top: auto;
+  left: auto;
+  z-index: auto;
+  width: 100%;
+}
+
+.psHomeLean .psHeroMeta {
+  margin-top: clamp(218px, 24vh, 266px);
+}
+
+@media (max-width: 980px) {
+  .psHomeTopLeft {
+    top: 12px;
+    left: 42px;
+    gap: 12px;
+    width: min(calc(100vw - 330px), 560px);
+  }
+
+  .appLogoHomeBrand {
+    width: 44px;
+    height: 44px;
+  }
+
+  .homeBrandLockup .appBrandTitleCn {
+    font-size: 1.86rem;
+  }
+
+  .homeBrandLockup .appBrandTitleEn {
+    font-size: 1.06rem;
+  }
+
+  .psHomeLean .psHeroMeta {
+    margin-top: 128px;
+  }
+}
+
+@media (max-width: 980px) and (max-height: 700px) {
+  .psHomeLean .psHeroMeta h2 {
+    font-size: clamp(2.35rem, 6vw, 2.9rem);
+  }
+
+  .psHomeLean .psHeroMeta p {
+    display: none;
+  }
+
+  .psHomeLean .psHomeActions {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 780px) {
+  .psHomeTopLeft {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 1;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .homeBrandLockup {
+    transform: none;
+  }
+
+  .homeBrandLockup .appBrandTitleCn {
+    font-size: 1.48rem;
+  }
+
+  .homeBrandLockup .appBrandTitleEn {
+    font-size: 0.92rem;
+  }
+
+  .psHomeTopLeft .psTopTabs {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .psHomeTopLeft .psTopTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .psHomeLean .psHeroMeta {
+    margin-top: 18px;
+  }
+
+  .onboardingBrand {
+    margin-left: 0;
+    gap: 10px;
+  }
+
+  .appLogoOnboarding {
+    width: 84px;
+    height: 84px;
+  }
+
+  .onboardingBrand .appBrandTitleCn {
+    font-size: 2.28rem;
+  }
+
+  .onboardingBrand .appBrandTitleEn {
+    font-size: 1.28rem;
+  }
+}
+
+/* Current QA pass: keep background work visible only from the status popover and make detail matches compact. */
+.navBuildStatus {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid rgba(166, 214, 252, 0.14);
+  border-radius: 12px;
+  background: rgba(11, 25, 45, 0.64);
+}
+
+.navBuildStatusText {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.navBuildStatusText strong,
+.navBuildStatusText span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navBuildStatusText strong {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.navBuildStatusText span {
+  color: rgba(219, 239, 255, 0.66);
+  font-size: 0.68rem;
+}
+
+.navBuildProgress {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.navBuildProgress span {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), var(--blue));
+}
+
+.navStatusActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.navStatusActions .linkButton {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 0.72rem;
+}
+
+.metadataPanel.isCompact {
+  padding: 14px;
+  border-radius: 14px;
+}
+
+.metadataPanel.isCompact .metadataHeader {
+  margin-bottom: 8px;
+}
+
+.metadataPanel.isCompact .metadataHeader h3 {
+  font-size: 0.92rem;
+}
+
+.metadataPanel.isCompact .metadataStatus {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  -webkit-line-clamp: 2;
+}
+
+.metadataPanel.isCompact .metadataCandidates {
+  gap: 8px;
+}
+
+.metadataPanel.isCompact .metadataCandidate {
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 10px;
+  min-height: 96px;
+  padding: 9px;
+}
+
+.metadataPanel.isCompact .candidatePoster {
+  width: 58px;
+  min-width: 58px;
+  height: 82px;
+  border-radius: 8px;
+}
+
+.metadataPanel.isCompact .candidateTitle {
+  gap: 8px;
+}
+
+.metadataPanel.isCompact .candidateTitle strong {
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+
+.metadataPanel.isCompact .candidateBody small,
+.metadataPanel.isCompact .candidateBody p {
+  font-size: 0.7rem;
+}
+
+.metadataPanel.isCompact .candidateBody p {
+  margin: 5px 0 7px;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.metadataPanel.isCompact .candidateActions {
+  gap: 6px;
+}
+
+.metadataPanel.isCompact .candidateActions .linkButton,
+.metadataPanel.isCompact .candidateActions .candidateActionButton {
+  min-height: 28px;
+  padding: 0 9px;
+  font-size: 0.7rem;
+}
+
+.metadataPanel.isCompact .remoteBackdropGrid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.metadataPanel.isCompact .remoteBackdropButton {
+  min-height: 28px;
+  border-radius: 6px;
+}
+
+/* Detail page redesign: wider stage, single backdrop preview, and roomier match cards. */
+.psDetailPageWide {
+  padding: 34px 52px 72px;
+}
+
+.psDetailPageWide .psDetailStage {
+  width: min(100%, 1360px);
+  margin: 0 auto;
+  gap: 34px;
+}
+
+.psDetailSeasonTransition {
+  animation: psDetailSeasonIn 300ms cubic-bezier(0.18, 0.88, 0.24, 1) both;
+}
+
+@keyframes psDetailSeasonIn {
+  from {
+    opacity: 0.58;
+    transform: translate3d(22px, 0, 0);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+.psDetailCornerBack {
+  position: fixed;
+  left: 42px;
+  top: 34px;
+  z-index: 8;
+}
+
+.psDetailPageWide .psDetailHero {
+  grid-template-columns: minmax(230px, 258px) minmax(0, 1fr);
+  gap: 44px;
+  align-items: end;
+  margin-top: 56px;
+  padding-top: 70px;
+}
+
+.psDetailPageWide .psDetailCopy .overview {
+  max-width: 980px;
+}
+
+.psDetailLowerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  gap: 24px;
+  align-items: start;
+}
+
+.psDetailPageWide .psDetailPlaybackArea {
+  margin-top: 0;
+}
+
+.psDetailSideRail {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.backdropPreviewCard {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(157, 205, 245, 0.16);
+  border-radius: 16px;
+  color: rgba(242, 248, 255, 0.94);
+  background: linear-gradient(180deg, rgba(12, 25, 45, 0.76), rgba(5, 12, 24, 0.64));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 24px 70px rgba(0, 7, 20, 0.34);
+  text-align: left;
+}
+
+.backdropPreviewCard span,
+.backdropPreviewCard strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.backdropPreviewCard span {
+  color: rgba(185, 209, 232, 0.62);
+  font-size: 0.76rem;
+  font-weight: 760;
+}
+
+.backdropPreviewCard strong {
+  font-size: 0.9rem;
+}
+
+.backdropPreviewViewport {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.backdropPreviewTrack {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 880ms cubic-bezier(0.2, 0.76, 0.18, 1);
+  will-change: transform;
+}
+
+.backdropPreviewTrack.isInstant {
+  transition: none;
+}
+
+.backdropPreviewTrack i {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.metadataPanel.isCompact {
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.metadataPanel.isCompact .metadataCandidate {
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 12px;
+  min-height: 122px;
+  padding: 12px;
+}
+
+.metadataPanel.isCompact .candidatePoster {
+  width: 68px;
+  min-width: 68px;
+  height: 96px;
+}
+
+.candidateBackdropPreview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 9px 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 -34px 44px rgba(0, 0, 0, 0.26);
+  color: rgba(255, 255, 255, 0);
+}
+
+.candidateBackdropPreview:hover,
+.candidateBackdropPreview:focus-visible {
+  border-color: rgba(174, 221, 255, 0.4);
+  box-shadow: inset 0 -34px 44px rgba(0, 0, 0, 0.2), 0 12px 30px rgba(60, 132, 210, 0.16);
+}
+
+.candidateActionButton {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid rgba(176, 219, 255, 0.18);
+  border-radius: 999px;
+  color: rgba(226, 240, 252, 0.82);
+  background: rgba(12, 28, 48, 0.58);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+  font-weight: 760;
+}
+
+.candidateActionButton:hover,
+.candidateActionButton:focus-visible {
+  border-color: rgba(188, 226, 255, 0.38);
+  color: rgba(250, 253, 255, 0.96);
+  background: rgba(29, 61, 94, 0.74);
+}
+
+.candidateActionButton:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.metadataPanel.isCompact .candidateBody p {
+  -webkit-line-clamp: 3;
+}
+
+.backdropViewer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 54px);
+  background: rgba(1, 5, 12, 0.82);
+  backdrop-filter: blur(18px);
+}
+
+.backdropViewerPanel {
+  position: relative;
+  width: min(1320px, 94vw);
+  max-height: calc(100vh - 88px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.backdropViewerImageShell {
+  position: relative;
+  width: 100%;
+  max-height: calc(100vh - 156px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(3, 9, 18, 0.88);
+  box-shadow: 0 34px 110px rgba(0, 0, 0, 0.52);
+}
+
+.backdropViewerImage {
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  animation: backdropViewerSlideIn 560ms cubic-bezier(0.18, 0.86, 0.24, 1) both;
+}
+
+.backdropViewerNav {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 3vw, 38px);
+  pointer-events: none;
+}
+
+.backdropViewerNavButton {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(226, 242, 255, 0.2);
+  border-radius: 50%;
+  color: rgba(244, 250, 255, 0.94);
+  background: rgba(7, 16, 29, 0.7);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.13), 0 18px 54px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(14px);
+  pointer-events: auto;
+}
+
+.backdropViewerNavButton svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.backdropViewerNavButton:hover,
+.backdropViewerNavButton:focus-visible {
+  border-color: rgba(181, 222, 255, 0.52);
+  background: rgba(31, 67, 104, 0.76);
+}
+
+@keyframes backdropViewerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(22px) scale(0.992);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.backdropViewerClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(8, 18, 34, 0.78);
+  backdrop-filter: blur(14px);
+  font-size: 1.6rem;
+  z-index: 2;
+}
+
+.backdropViewerBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: min(520px, 100%);
+  justify-self: center;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: rgba(231, 243, 255, 0.86);
+  background: rgba(5, 13, 25, 0.72);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(16px);
+}
+
+.backdropViewerBar span {
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1040px) {
+  .psDetailLowerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .psDetailSideRail {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .psDetailPageWide {
+    padding: 28px 22px 56px;
+  }
+
+  .psDetailCornerBack {
+    left: 22px;
+    top: 22px;
+  }
+}
+
+/* Home rail poster fit: keep vertical artwork complete while preserving a filled tile. */
+.psDockTrack.psDockViewport {
+  height: 372px;
+  max-height: 372px;
+  padding-left: 14px;
+  padding-right: 134px;
+  padding-bottom: 78px;
+  scroll-padding-inline: 90px;
+}
+
+.psDockTrackInner {
+  gap: 24px;
+}
+
+.psDockTrackInner::after {
+  flex-basis: 208px;
+  width: 208px;
+}
+
+.psDockTrack .psCoverCard,
+.psDockTrack .psCoverCard:hover,
+.psDockTrack .psCoverCard:focus-visible,
+.psDockTrack .psCoverCard.isActive,
+.psDockTrack .psCoverCard:active {
+  flex-basis: 228px;
+  width: 228px;
+  min-width: 228px;
+  max-width: 228px;
+  height: 330px;
+  min-height: 330px;
+}
+
+.psDockTrack .psCoverArt {
+  width: 228px;
+  height: 268px;
+  min-height: 268px;
+  background-size: cover;
+}
+
+.psDockTrack .psCoverArt.hasCoverImage {
+  background-image: none;
+  background-color: rgba(5, 13, 26, 0.74);
+}
+
+.psDockTrack .psCoverArt.hasCoverImage::before,
+.psDockTrack .psCoverArt.hasCoverImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--cover-url);
+  background-position: center;
+  pointer-events: none;
+}
+
+.psDockTrack .psCoverArt.hasCoverImage::before {
+  background-size: cover;
+  filter: blur(14px) saturate(1.06) brightness(0.62);
+  transform: scale(1.12);
+  opacity: 0.7;
+}
+
+.psDockTrack .psCoverArt.hasCoverImage::after {
+  inset: 7px;
+  z-index: 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: saturate(1.02) contrast(1.02);
+}
+
+.psDockTrack .psCoverArt.hasCoverImage .psCoverKindBadge {
+  z-index: 2;
+}
+
+.managementEditSurface {
+  padding-top: 42px;
+}
+
+.managementEditLayout {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) minmax(0, 760px);
+  gap: 28px;
+  align-items: start;
+}
+
+.managementEditPreview,
+.managementEditLayout .editPanel {
+  border: 1px solid rgba(160, 210, 255, 0.16);
+  border-radius: 18px;
+  background: rgba(7, 17, 32, 0.68);
+  box-shadow: 0 28px 72px rgba(0, 6, 18, 0.34);
+  backdrop-filter: blur(18px);
+}
+
+.managementEditPreview {
+  position: sticky;
+  top: 36px;
+  min-height: 520px;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.managementEditBackdrop {
+  height: 160px;
+  margin: -18px -18px 18px;
+  background: linear-gradient(145deg, rgba(73, 130, 184, 0.22), rgba(255, 255, 255, 0.04));
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 -70px 70px rgba(7, 17, 32, 0.78);
+}
+
+.managementEditPoster {
+  width: min(70%, 210px);
+  aspect-ratio: 2 / 3;
+  margin: -84px auto 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.48);
+}
+
+.managementEditPoster svg {
+  width: 54px;
+  height: 54px;
+}
+
+.managementEditPreview strong,
+.managementEditPreview small {
+  display: block;
+  text-align: center;
+}
+
+.managementEditPreview strong {
+  color: rgba(244, 249, 255, 0.96);
+  font-size: 1.14rem;
+  line-height: 1.25;
+}
+
+.managementEditPreview small {
+  margin-top: 8px;
+  color: rgba(211, 229, 246, 0.62);
+}
+
+.managementEditLayout .editPanel {
+  padding: 24px;
+}
+
+.managementEditLayout .editPanel textarea {
+  min-height: 150px;
+}
+
+@media (max-width: 1180px) {
+  .psDockTrack.psDockViewport {
+    height: 284px;
+    max-height: 284px;
+    padding-left: 10px;
+    padding-right: 76px;
+    padding-bottom: 58px;
+    scroll-padding-inline: 52px;
+  }
+
+  .psDockTrackInner {
+    gap: 18px;
+  }
+
+  .psDockTrackInner::after {
+    flex-basis: 134px;
+    width: 134px;
+  }
+
+  .psDockTrack .psCoverCard,
+  .psDockTrack .psCoverCard:hover,
+  .psDockTrack .psCoverCard:focus-visible,
+  .psDockTrack .psCoverCard.isActive,
+  .psDockTrack .psCoverCard:active {
+    flex-basis: 168px;
+    width: 168px;
+    min-width: 168px;
+    max-width: 168px;
+    height: 244px;
+    min-height: 244px;
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 168px;
+    height: 196px;
+    min-height: 196px;
+  }
+}
+
+@media (max-width: 780px) {
+  .psDockTrack.psDockViewport {
+    height: 202px;
+    max-height: 202px;
+    padding-left: 8px;
+    padding-right: 44px;
+    scroll-padding-inline: 22px;
+  }
+
+  .psDockTrackInner {
+    gap: 13px;
+  }
+
+  .psDockTrackInner::after {
+    flex-basis: 106px;
+    width: 106px;
+  }
+
+  .psDockTrack .psCoverCard,
+  .psDockTrack .psCoverCard:hover,
+  .psDockTrack .psCoverCard:focus-visible,
+  .psDockTrack .psCoverCard.isActive,
+  .psDockTrack .psCoverCard:active {
+    flex-basis: 118px;
+    width: 118px;
+    min-width: 118px;
+    max-width: 118px;
+    height: 158px;
+    min-height: 158px;
+  }
+
+  .psDockTrack .psCoverArt {
+    width: 118px;
+    height: 134px;
+    min-height: 134px;
+  }
+
+  .managementEditLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .managementEditPreview {
+    position: relative;
+    top: auto;
+    min-height: 0;
+  }
+}
+
+/* Current pass: lift the home rail slightly and soften selected-media content changes. */
+.psHome.psHomeV3.psHomeLean {
+  grid-template-rows: minmax(0, 1fr) 452px 0;
+}
+
+.psHeroContentSwitch {
+  animation: psHeroContentIn 210ms cubic-bezier(0.2, 0.78, 0.24, 1) both;
+}
+
+@keyframes psHeroContentIn {
+  from {
+    opacity: 0.72;
+    transform: translate3d(0, 8px, 0);
+    filter: blur(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+.psDetailSeasonTransition {
+  animation: psDetailSeasonIn 420ms cubic-bezier(0.16, 0.82, 0.22, 1) both;
+}
+
+@media (max-width: 980px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 263px 0;
+  }
+}
+
+@media (max-width: 780px) {
+  .psHome.psHomeV3.psHomeLean {
+    grid-template-rows: minmax(0, 1fr) 222px 0;
+  }
+}
